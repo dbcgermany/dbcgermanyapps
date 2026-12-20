@@ -133,7 +133,7 @@ function resolveTemplate(key: string, ctx: TemplateContext): string {
       return c?.legal_form ?? "";
     case "legal_name_with_form":
       return c
-        ? `${c.legal_name}${c.legal_form ? ` (${c.legal_form})` : ""}`
+        ? `${c.legal_name}${c.legal_form ? ` ${c.legal_form}` : ""}`
         : "";
     case "trade_name":
       return c?.trade_name ?? "";
@@ -163,7 +163,7 @@ function resolveTemplate(key: string, ctx: TemplateContext): string {
       return c?.tax_id ?? "";
     case "hrb":
       return c
-        ? [c.hrb_number, c.hrb_court].filter(Boolean).join(", ")
+        ? [c.hrb_court, c.hrb_number].filter(Boolean).join(", ")
         : "";
     case "managing_directors":
       return c?.managing_directors ?? "";

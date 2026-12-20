@@ -42,16 +42,6 @@ const copy = {
     de: "Verantwortlich für den Inhalt gemäß § 18 Abs. 2 MStV",
     fr: "Responsable du contenu conformément au § 18 al. 2 MStV",
   },
-  odr: {
-    en: "EU Online Dispute Resolution",
-    de: "EU-Streitschlichtung (Online-Streitbeilegung)",
-    fr: "Règlement des litiges en ligne de l'UE",
-  },
-  odrText: {
-    en: "The European Commission provides a platform for online dispute resolution (ODR):",
-    de: "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:",
-    fr: "La Commission européenne met à disposition une plateforme de règlement en ligne des litiges (RLL) :",
-  },
   vsbg: {
     en: "Consumer dispute resolution (§ 36 VSBG)",
     de: "Verbraucherstreitbeilegung (§ 36 VSBG)",
@@ -101,7 +91,7 @@ export function Impressum({ company, locale }: LegalContext) {
       {c && (
         <p>
           {c.legal_name}
-          {c.legal_form ? ` (${c.legal_form})` : ""}
+          {c.legal_form ? ` ${c.legal_form}` : ""}
           {c.trade_name ? (
             <>
               <br />
@@ -161,8 +151,7 @@ export function Impressum({ company, locale }: LegalContext) {
         <>
           <h3>{t(copy.register, locale)}</h3>
           <p>
-            {c.hrb_number}
-            {c.hrb_court ? `, ${c.hrb_court}` : ""}
+            {[c.hrb_court, c.hrb_number].filter(Boolean).join(", ")}
           </p>
         </>
       )}
@@ -206,18 +195,6 @@ export function Impressum({ company, locale }: LegalContext) {
       <p>{c?.responsible_person ?? "—"}</p>
 
       <hr />
-
-      <h2>{t(copy.odr, locale)}</h2>
-      <p>
-        {t(copy.odrText, locale)}{" "}
-        <a
-          href={c?.eu_odr_link ?? "https://ec.europa.eu/consumers/odr"}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {c?.eu_odr_link ?? "https://ec.europa.eu/consumers/odr"}
-        </a>
-      </p>
 
       <h2>{t(copy.vsbg, locale)}</h2>
       <p>

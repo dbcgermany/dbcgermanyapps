@@ -262,7 +262,7 @@
         "done": "✓ Sie sind auf der Warteliste"
       },
       "list": {
-        "tag": "Unternehmens-Inkubator und Accelerator · DACH-Niederlassung",
+        "tag": "Unternehmens-Inkubator und Accelerator · Düsseldorf",
         "title": "Live-Events.",
         "subtitle": "Masterclasses, Konferenzen und Meet-ups für Gründer, Investoren und Operatoren, die den EU ↔ Afrika-Korridor gestalten.",
         "noEvents": "Derzeit keine bevorstehenden Veranstaltungen. Schauen Sie bald wieder vorbei.",
@@ -2445,15 +2445,15 @@
       "system": "Auto"
     },
     "affiliation": {
-      "badge": "Teil der Diambilay Business Center · Lubumbashi",
-      "footer": "DBC Germany ist die DACH-Niederlassung der Diambilay Business Center, gegründet in Lubumbashi von Dr. Jean-Clément Diambilay.",
+      "badge": "Eigenständiges Unternehmen · Marke DBC",
+      "footer": "DBC Germany ist ein eigenständiges Unternehmen in Düsseldorf. Die Marke DBC teilen wir mit dem Diambilay Business Center, das Dr. Jean-Clément Diambilay in Lubumbashi gegründet hat.",
       "sisterRichesses": "Richesses d'Afrique",
       "sisterAcademie": "Académie Investir en Afrique"
     },
     "hero": {
-      "tag": "Unternehmens-Inkubator und Accelerator · DACH-Niederlassung",
+      "tag": "Unternehmens-Inkubator und Accelerator · Düsseldorf",
       "title": "Wir bauen die nächste Generation afrikanischer Unternehmer.",
-      "subtitle": "DBC Germany ist die DACH-Niederlassung des Diambilay Business Center — ein Unternehmens-Inkubator und Accelerator für die afrikanische Diaspora.",
+      "subtitle": "DBC Germany ist ein Unternehmens-Inkubator und Accelerator für die afrikanische Diaspora, mit Sitz in Düsseldorf.",
       "ctaPrimary": "Richesses d'Afrique Germany entdecken",
       "ctaSecondary": "Mitglied werden"
     },
@@ -2533,7 +2533,7 @@
         ]
       },
       "germanyBand": {
-        "eyebrow": "DACH-Niederlassung",
+        "eyebrow": "DBC Germany",
         "title": "So kommen Sie rein.",
         "subtitle": "Vier Wege in den DBC-Katalog — gebaut und betrieben aus Düsseldorf.",
         "items": {
@@ -2583,7 +2583,7 @@
     "about": {
       "eyebrow": "Über DBC",
       "title": "Ein Unternehmens-Inkubator und Accelerator für afrikanische Unternehmer.",
-      "body": "DBC ist der Unternehmens-Inkubator und Accelerator, den Dr. Jean-Clément Diambilay gegründet hat, um afrikanische Unternehmer von der Idee zum investierbaren Unternehmen zu bringen — Inkubation, Kapital, Mentoring und Kurse. DBC Germany ist die DACH-Niederlassung und begleitet Gründer, die zwischen Europa und Afrika arbeiten.",
+      "body": "DBC ist der Unternehmens-Inkubator und Accelerator, den Dr. Jean-Clément Diambilay gegründet hat, um afrikanische Unternehmer von der Idee zum investierbaren Unternehmen zu bringen — Inkubation, Kapital, Mentoring und Kurse. DBC Germany ist ein eigenständiges Unternehmen in Düsseldorf und begleitet Gründer, die zwischen Europa und Afrika arbeiten.",
       "conviction": "Unser Anspruch am Diambilay Business Center ist es, ein Ökosystem zu schaffen, das Innovation, Kompetenzentwicklung und nachhaltige Wertschöpfung fördert.",
       "convictionAttribution": "Dr. Jean-Clément Diambilay · Forum Richesses d'Afrique, Paris 2025",
       "founder": {
@@ -2636,7 +2636,7 @@
       "pressLabel": "Presse"
     },
     "footer": {
-      "tagline": "Unternehmens-Inkubator und Accelerator. DACH-Niederlassung.",
+      "tagline": "Unternehmens-Inkubator und Accelerator in Düsseldorf.",
       "sections": {
         "services": "Leistungen",
         "company": "Unternehmen",
@@ -2651,7 +2651,7 @@
       "imprint": "Impressum",
       "cookiePolicy": "Cookie-Richtlinie",
       "rights": "Alle Rechte vorbehalten.",
-      "parentOrg": "Eine Tochtergesellschaft des Diambilay Business Center, Lubumbashi.",
+      "parentOrg": "Eigenständiges Unternehmen mit Sitz in Düsseldorf.",
       "presence": "Wir sind international"
     },
     "cta": {
@@ -2939,7 +2939,7 @@
           },
           {
             "q": "Ist das nur für Gründer in Deutschland?",
-            "a": "Nein. DBC Germany — die DACH-Niederlassung — nimmt Bewerbungen aus der afrikanischen Diaspora in Europa und darüber hinaus an."
+            "a": "Nein. DBC Germany nimmt Bewerbungen aus der afrikanischen Diaspora in Europa und darüber hinaus an."
           },
           {
             "q": "Kostet die Bewerbung etwas?",

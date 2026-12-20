@@ -25,7 +25,7 @@ export function TermsOfService({ company, locale, marketingSiteUrl }: LegalConte
   const privacyEmail = c?.privacy_email ?? c?.primary_email ?? "";
   const privacyUrl = `${marketingSiteUrl}/${locale}/privacy`;
   const entityName = c
-    ? `${c.legal_name}${c.legal_form ? ` (${c.legal_form})` : ""}`
+    ? `${c.legal_name}${c.legal_form ? ` ${c.legal_form}` : ""}`
     : "";
 
   const heading: L<string> = {
@@ -382,21 +382,18 @@ export function TermsOfService({ company, locale, marketingSiteUrl }: LegalConte
             <>
               <p>These Terms are governed by the laws of the Federal Republic of Germany, without regard to conflict of law provisions. If you are a merchant (Kaufmann), the exclusive place of jurisdiction for all disputes is Düsseldorf, Germany.</p>
               <p>If you are a consumer habitually resident in the European Union, you also benefit from any mandatory provisions of the consumer protection laws of your country of residence. Nothing in these Terms affects your right as a consumer to bring proceedings in your country of residence (Regulation (EU) No. 1215/2012, Art. 18).</p>
-              <p>The European Commission provides an online dispute resolution platform: <a href={c?.eu_odr_link ?? "https://ec.europa.eu/consumers/odr"} target="_blank" rel="noopener noreferrer">{c?.eu_odr_link ?? "https://ec.europa.eu/consumers/odr"}</a>.</p>
             </>
           ),
           de: (
             <>
               <p>Diese AGB unterliegen dem Recht der Bundesrepublik Deutschland unter Ausschluss der Kollisionsnormen. Wenn Sie Kaufmann sind, ist ausschließlicher Gerichtsstand für alle Streitigkeiten Düsseldorf, Deutschland.</p>
               <p>Wenn Sie Verbraucher mit gewöhnlichem Aufenthalt in der Europäischen Union sind, profitieren Sie zusätzlich von den zwingenden Bestimmungen des Verbraucherschutzrechts Ihres Wohnsitzlandes. Diese AGB beeinträchtigen nicht Ihr Recht als Verbraucher, Klagen an Ihrem Wohnsitz zu erheben (Verordnung (EU) Nr. 1215/2012, Art. 18).</p>
-              <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit: <a href={c?.eu_odr_link ?? "https://ec.europa.eu/consumers/odr"} target="_blank" rel="noopener noreferrer">{c?.eu_odr_link ?? "https://ec.europa.eu/consumers/odr"}</a>.</p>
             </>
           ),
           fr: (
             <>
               <p>Les présentes Conditions sont régies par le droit de la République fédérale d'Allemagne, sans tenir compte des dispositions relatives aux conflits de lois. Si vous êtes commerçant, la juridiction exclusive pour tous les litiges est Düsseldorf, Allemagne.</p>
               <p>Si vous êtes un consommateur résidant habituellement dans l'Union européenne, vous bénéficiez également des dispositions impératives du droit de la protection des consommateurs de votre pays de résidence. Ces Conditions n'affectent pas votre droit en tant que consommateur d'intenter une action dans votre pays de résidence (Règlement (UE) n° 1215/2012, art. 18).</p>
-              <p>La Commission européenne met à disposition une plateforme de règlement en ligne des litiges : <a href={c?.eu_odr_link ?? "https://ec.europa.eu/consumers/odr"} target="_blank" rel="noopener noreferrer">{c?.eu_odr_link ?? "https://ec.europa.eu/consumers/odr"}</a>.</p>
             </>
           ),
         }}

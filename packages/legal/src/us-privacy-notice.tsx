@@ -355,7 +355,7 @@ export function UsPrivacyNotice({
       <p>{t(COPY.contactText, locale)}</p>
       {c && (
         <address className="not-italic whitespace-pre-line">
-          {c.legal_name}{c.legal_form ? ` (${c.legal_form})` : ""}
+          {c.legal_name}{c.legal_form ? ` ${c.legal_form}` : ""}
           {"\n"}{formatRegisteredAddress(c)}
           {"\n"}{privacyEmail}
         </address>

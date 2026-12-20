@@ -262,7 +262,7 @@
         "done": "✓ You’re on the waitlist"
       },
       "list": {
-        "tag": "Business incubator and accelerator · DACH branch",
+        "tag": "Business incubator and accelerator · Düsseldorf",
         "title": "Live events.",
         "subtitle": "Masterclasses, conferences and meet-ups for founders, investors and operators building the EU ↔ Africa corridor.",
         "noEvents": "No upcoming events at the moment. Check back soon.",
@@ -2445,15 +2445,15 @@
       "system": "Auto"
     },
     "affiliation": {
-      "badge": "Part of Diambilay Business Center · Lubumbashi",
-      "footer": "DBC Germany is the European arm of Diambilay Business Center, founded in Lubumbashi by Dr Jean-Clément Diambilay.",
+      "badge": "Independent company · DBC brand",
+      "footer": "DBC Germany is an independent company based in Düsseldorf. We share the DBC brand with Diambilay Business Center, founded in Lubumbashi by Dr Jean-Clément Diambilay.",
       "sisterRichesses": "Richesses d'Afrique",
       "sisterAcademie": "Académie Investir en Afrique"
     },
     "hero": {
-      "tag": "Business incubator and accelerator · DACH branch",
+      "tag": "Business incubator and accelerator · Düsseldorf",
       "title": "Building a new generation of African entrepreneurs.",
-      "subtitle": "DBC Germany is the DACH branch of Diambilay Business Center — a business incubator and accelerator for the African diaspora.",
+      "subtitle": "DBC Germany is a business incubator and accelerator for the African diaspora, based in Düsseldorf.",
       "ctaPrimary": "Explore Richesses d'Afrique Germany",
       "ctaSecondary": "Become a member"
     },
@@ -2533,7 +2533,7 @@
         ]
       },
       "germanyBand": {
-        "eyebrow": "DACH branch",
+        "eyebrow": "DBC Germany",
         "title": "How to get in.",
         "subtitle": "Four ways to plug into DBC's catalogue — built and run from Düsseldorf.",
         "items": {
@@ -2583,7 +2583,7 @@
     "about": {
       "eyebrow": "About DBC",
       "title": "A business incubator and accelerator for African entrepreneurs.",
-      "body": "DBC is the business incubator and accelerator founded by Dr. Jean-Clément Diambilay to take African entrepreneurs from idea to investable business — incubation, capital, mentorship and courses. DBC Germany is its DACH branch, supporting founders working between Europe and Africa.",
+      "body": "DBC is the business incubator and accelerator founded by Dr. Jean-Clément Diambilay to take African entrepreneurs from idea to investable business — incubation, capital, mentorship and courses. DBC Germany is an independent company based in Düsseldorf, supporting founders working between Europe and Africa.",
       "conviction": "Our ambition at the Diambilay Business Center is to build an ecosystem that fosters innovation, skills development and the creation of sustainable value.",
       "convictionAttribution": "Dr. Jean-Clément Diambilay · Forum Richesses d'Afrique, Paris 2025",
       "founder": {
@@ -2636,7 +2636,7 @@
       "pressLabel": "Press"
     },
     "footer": {
-      "tagline": "Business incubator and accelerator. DACH branch.",
+      "tagline": "Business incubator and accelerator in Düsseldorf.",
       "sections": {
         "services": "Services",
         "company": "Company",
@@ -2651,7 +2651,7 @@
       "imprint": "Imprint",
       "cookiePolicy": "Cookie Policy",
       "rights": "All rights reserved.",
-      "parentOrg": "A subsidiary of Diambilay Business Center, Lubumbashi.",
+      "parentOrg": "An independent company based in Düsseldorf.",
       "presence": "We are international"
     },
     "cta": {
@@ -2939,7 +2939,7 @@
           },
           {
             "q": "Is this only for founders in Germany?",
-            "a": "No. DBC Germany — the DACH branch — welcomes applicants from the wider African diaspora across Europe and beyond."
+            "a": "No. DBC Germany welcomes applicants from the wider African diaspora across Europe and beyond."
           },
           {
             "q": "Is there a cost to apply?",

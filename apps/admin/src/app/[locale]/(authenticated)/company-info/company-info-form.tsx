@@ -237,12 +237,6 @@ const FIELDS: Record<Section, FieldDef[]> = {
     { name: "ndpr_dpco_name", label: "NDPR DPCO (Nigeria)" },
     { name: "ndpr_dpco_email", label: "NDPR DPCO email", type: "email" },
     {
-      name: "eu_odr_link",
-      label: "EU ODR link",
-      type: "url",
-      placeholder: "https://ec.europa.eu/consumers/odr",
-    },
-    {
       name: "vsbg_statement",
       label: "VSBG § 36 statement",
       type: "select",

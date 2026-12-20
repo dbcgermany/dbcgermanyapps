@@ -48,7 +48,7 @@ export function organizationJsonLd(company: PublicCompanyInfo | null) {
     "@type": type,
     "@id": "https://dbc-germany.com/#organization",
     name: company.brand_name ?? company.legal_name,
-    legalName: company.legal_name,
+    legalName: [company.legal_name, company.legal_form].filter(Boolean).join(" "),
     url: "https://dbc-germany.com",
     logo: company.logo_light_url ?? undefined,
     image: company.og_default_image_url ?? company.logo_light_url ?? undefined,

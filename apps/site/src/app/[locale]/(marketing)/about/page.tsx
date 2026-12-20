@@ -49,7 +49,6 @@ type CompanyInfoRow = {
   office_postal_code: string | null;
   office_city: string | null;
   office_country: string | null;
-  parent_company_name: string | null;
   linkedin_url: string | null;
   instagram_url: string | null;
   facebook_url: string | null;
@@ -74,7 +73,7 @@ async function loadCompanyInfo(): Promise<CompanyInfoRow | null> {
   const { data } = await supabase
     .from("company_info")
     .select(
-      "brand_name, legal_name, legal_form, brand_tagline_en, brand_tagline_de, brand_tagline_fr, logo_dark_url, logo_light_url, primary_email, office_line1, office_postal_code, office_city, office_country, parent_company_name, linkedin_url, instagram_url, facebook_url, youtube_url, twitter_url, about_sections_en, about_sections_de, about_sections_fr"
+      "brand_name, legal_name, legal_form, brand_tagline_en, brand_tagline_de, brand_tagline_fr, logo_dark_url, logo_light_url, primary_email, office_line1, office_postal_code, office_city, office_country, linkedin_url, instagram_url, facebook_url, youtube_url, twitter_url, about_sections_en, about_sections_de, about_sections_fr"
     )
     .eq("id", 1)
     .maybeSingle();
@@ -152,7 +151,9 @@ export default async function AboutPage({
   const orgJsonLd = buildOrganizationJsonLd({
     siteUrl,
     name: company?.brand_name || "DBC Germany",
-    legalName: company?.legal_name ?? null,
+    legalName:
+      [company?.legal_name, company?.legal_form].filter(Boolean).join(" ") ||
+      null,
     logoUrl: company?.logo_dark_url ?? company?.logo_light_url ?? null,
     tagline,
     primaryEmail: company?.primary_email ?? null,
@@ -163,9 +164,6 @@ export default async function AboutPage({
       addressCountry: company?.office_country ?? null,
     },
     sameAs: socials,
-    parentName:
-      company?.parent_company_name ?? "Diambilay Business Center",
-    parentUrl: "https://diambilaybusinesscenter.org",
   });
 
   const finalCtaFallback = {

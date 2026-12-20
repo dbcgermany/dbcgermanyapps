@@ -72,7 +72,7 @@ export function PrivacyPolicy({ company, locale, marketingSiteUrl }: LegalContex
       </S>
       {c && (
         <address className="not-italic whitespace-pre-line">
-          {c.legal_name}{c.legal_form ? ` (${c.legal_form})` : ""}
+          {c.legal_name}{c.legal_form ? ` ${c.legal_form}` : ""}
           {"\n"}
           {formatRegisteredAddress(c)}
           {"\n"}
@@ -675,7 +675,7 @@ export function PrivacyPolicy({ company, locale, marketingSiteUrl }: LegalContex
               {c && (
                 <>
                   <br />
-                  {c.legal_name}{c.legal_form ? ` (${c.legal_form})` : ""}
+                  {c.legal_name}{c.legal_form ? ` ${c.legal_form}` : ""}
                   <br />
                   {formatRegisteredAddress(c, { oneLine: true })}
                 </>
@@ -689,7 +689,7 @@ export function PrivacyPolicy({ company, locale, marketingSiteUrl }: LegalContex
               {c && (
                 <>
                   <br />
-                  {c.legal_name}{c.legal_form ? ` (${c.legal_form})` : ""}
+                  {c.legal_name}{c.legal_form ? ` ${c.legal_form}` : ""}
                   <br />
                   {formatRegisteredAddress(c, { oneLine: true })}
                 </>
@@ -703,7 +703,7 @@ export function PrivacyPolicy({ company, locale, marketingSiteUrl }: LegalContex
               {c && (
                 <>
                   <br />
-                  {c.legal_name}{c.legal_form ? ` (${c.legal_form})` : ""}
+                  {c.legal_name}{c.legal_form ? ` ${c.legal_form}` : ""}
                   <br />
                   {formatRegisteredAddress(c, { oneLine: true })}
                 </>

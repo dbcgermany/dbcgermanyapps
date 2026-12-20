@@ -262,7 +262,7 @@
         "done": "✓ Vous êtes sur la liste d’attente"
       },
       "list": {
-        "tag": "Incubateur et accélérateur d'entreprises · Succursale DACH",
+        "tag": "Incubateur et accélérateur d'entreprises · Düsseldorf",
         "title": "Événements live.",
         "subtitle": "Masterclasses, conférences et meet-ups pour les fondateurs, investisseurs et opérateurs qui bâtissent le corridor UE ↔ Afrique.",
         "noEvents": "Aucun événement à venir pour le moment. Revenez bientôt.",
@@ -2445,15 +2445,15 @@
       "system": "Auto"
     },
     "affiliation": {
-      "badge": "Membre du Diambilay Business Center · Lubumbashi",
-      "footer": "DBC Germany est la succursale DACH du Diambilay Business Center, fondé à Lubumbashi par le Dr Jean-Clément Diambilay.",
+      "badge": "Entreprise indépendante · Marque DBC",
+      "footer": "DBC Germany est une entreprise indépendante basée à Düsseldorf. Nous partageons la marque DBC avec le Diambilay Business Center, fondé à Lubumbashi par le Dr Jean-Clément Diambilay.",
       "sisterRichesses": "Richesses d'Afrique",
       "sisterAcademie": "Académie Investir en Afrique"
     },
     "hero": {
-      "tag": "Incubateur et accélérateur d'entreprises · Succursale DACH",
+      "tag": "Incubateur et accélérateur d'entreprises · Düsseldorf",
       "title": "Nous bâtissons une nouvelle génération d'entrepreneurs africains.",
-      "subtitle": "DBC Germany est la succursale DACH du Diambilay Business Center — un incubateur et accélérateur d'entreprises pour la diaspora africaine.",
+      "subtitle": "DBC Germany est un incubateur et accélérateur d'entreprises pour la diaspora africaine, basé à Düsseldorf.",
       "ctaPrimary": "Découvrir Richesses d'Afrique Germany",
       "ctaSecondary": "Devenir membre"
     },
@@ -2533,7 +2533,7 @@
         ]
       },
       "germanyBand": {
-        "eyebrow": "Succursale DACH",
+        "eyebrow": "DBC Germany",
         "title": "Comment entrer.",
         "subtitle": "Quatre portes d'entrée dans le catalogue DBC — conçues et opérées depuis Düsseldorf.",
         "items": {
@@ -2583,7 +2583,7 @@
     "about": {
       "eyebrow": "À propos de DBC",
       "title": "Un incubateur et accélérateur d'entreprises pour entrepreneurs africains.",
-      "body": "DBC est l'incubateur et accélérateur d'entreprises fondé par le Dr Jean-Clément Diambilay pour accompagner les entrepreneurs africains, de l'idée à l'entreprise prête à investir — incubation, capital, mentorat et formations. DBC Germany en est la succursale DACH et accompagne les fondateurs qui travaillent entre l'Europe et l'Afrique.",
+      "body": "DBC est l'incubateur et accélérateur d'entreprises fondé par le Dr Jean-Clément Diambilay pour accompagner les entrepreneurs africains, de l'idée à l'entreprise prête à investir — incubation, capital, mentorat et formations. DBC Germany est une entreprise indépendante basée à Düsseldorf et accompagne les fondateurs qui travaillent entre l'Europe et l'Afrique.",
       "conviction": "Notre ambition au Diambilay Business Center est de bâtir un écosystème propice à l'innovation, au développement des compétences et à la création de valeur durable.",
       "convictionAttribution": "Dr Jean-Clément Diambilay · Forum Richesses d'Afrique, Paris 2025",
       "founder": {
@@ -2636,7 +2636,7 @@
       "pressLabel": "Presse"
     },
     "footer": {
-      "tagline": "Incubateur et accélérateur d'entreprises. Succursale DACH.",
+      "tagline": "Incubateur et accélérateur d'entreprises à Düsseldorf.",
       "sections": {
         "services": "Services",
         "company": "Société",
@@ -2651,7 +2651,7 @@
       "imprint": "Mentions légales",
       "cookiePolicy": "Politique de cookies",
       "rights": "Tous droits réservés.",
-      "parentOrg": "Filiale du Diambilay Business Center, Lubumbashi.",
+      "parentOrg": "Entreprise indépendante basée à Düsseldorf.",
       "presence": "Nous sommes internationaux"
     },
     "cta": {
@@ -2939,7 +2939,7 @@
           },
           {
             "q": "Est-ce réservé aux fondateurs basés en Allemagne ?",
-            "a": "Non. DBC Germany — la succursale DACH — accueille des candidatures de la diaspora africaine en Europe et au-delà."
+            "a": "Non. DBC Germany accueille des candidatures de la diaspora africaine en Europe et au-delà."
           },
           {
             "q": "La candidature est-elle payante ?",

@@ -1,7 +1,7 @@
-// Builds the Organization JSON-LD payload rendered on /about. Declares
-// the parent-org relationship structurally (not in body copy, per brand
-// voice rule), pulls socials from company_info, and exposes logo + url
-// so Google's knowledge panel has something concrete to latch onto.
+// Builds the Organization JSON-LD payload rendered on /about. Pulls socials
+// from company_info and exposes logo + url so Google's knowledge panel has
+// something concrete to latch onto. DBC Germany is an independent company,
+// so no parentOrganization is declared.
 
 export interface OrgJsonLdInput {
   siteUrl: string;        // https://dbc-germany.com
@@ -17,8 +17,6 @@ export interface OrgJsonLdInput {
     addressCountry?: string | null;
   } | null;
   sameAs: string[];       // socials that aren't null/empty
-  parentName?: string | null;
-  parentUrl?: string | null;
 }
 
 export function buildOrganizationJsonLd(
@@ -52,12 +50,5 @@ export function buildOrganizationJsonLd(
     };
   }
   if (input.sameAs.length > 0) out.sameAs = input.sameAs;
-  if (input.parentName && input.parentUrl) {
-    out.parentOrganization = {
-      "@type": "Organization",
-      name: input.parentName,
-      url: input.parentUrl,
-    };
-  }
   return out;
 }
