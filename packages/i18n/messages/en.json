@@ -2417,6 +2417,14 @@
     }
   },
   "site": {
+    "partnerCompanies": {
+      "title": "Partner companies",
+      "visit": "Open website",
+      "items": {
+        "monaluxe": "Fuel stations, storage, construction and a hotel in the DR Congo, since 1986.",
+        "championsAcademy": "Martial arts and fitness in Kinshasa, since 2021."
+      }
+    },
     "nav": {
       "services": "Services",
       "incubation": "Incubation",

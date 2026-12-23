@@ -2417,6 +2417,14 @@
     }
   },
   "site": {
+    "partnerCompanies": {
+      "title": "Entreprises partenaires",
+      "visit": "Ouvrir le site",
+      "items": {
+        "monaluxe": "Stations-service, stockage, construction et hôtel en RD Congo, depuis 1986.",
+        "championsAcademy": "Sports de combat et fitness à Kinshasa, depuis 2021."
+      }
+    },
     "nav": {
       "services": "Services",
       "incubation": "Incubation",

@@ -10,6 +10,7 @@ import {
 } from "@dbc/ui";
 import { seoFromI18n } from "@/lib/seo";
 import { getCompanyInfo } from "@/lib/company-info";
+import { PartnerCompanies } from "@/components/partner-companies";
 
 export async function generateMetadata({
   params,
@@ -198,6 +199,10 @@ export default async function PartnersPage({
           </LinkButton>
         </div>
         </Reveal>
+
+        <div className="mt-20">
+          <PartnerCompanies locale={locale} />
+        </div>
       </Container>
     </Section>
   );

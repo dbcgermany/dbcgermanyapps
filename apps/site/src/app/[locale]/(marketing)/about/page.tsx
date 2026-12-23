@@ -17,6 +17,7 @@ import {
 import { TeamPreviewStrip } from "@/components/about/team-preview-strip";
 import type { TeamMemberCardData } from "@/components/team/team-member-card";
 import { AboutLocations } from "@/components/about-locations";
+import { PartnerCompanies } from "@/components/partner-companies";
 
 // Admin edits to company_info / team_members fire pingRevalidate on
 // /about so the minute TTL is mostly defensive.
@@ -243,6 +244,9 @@ export default async function AboutPage({
               }
             />
           </Reveal>
+          <div className="mt-16">
+            <PartnerCompanies locale={locale} />
+          </div>
         </div>
       </section>
 
