@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Card, Container, Eyebrow, Heading, Reveal, Section } from "@dbc/ui";
 import { seoFromI18n } from "@/lib/seo";
 import { DBC } from "@/lib/dbc-assets";
+import { getCompanyInfo } from "@/lib/company-info";
 
 export async function generateMetadata({
   params,
@@ -19,6 +20,7 @@ export default async function PressPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const pressEmail = (await getCompanyInfo())?.press_email ?? "";
   const l = (locale === "de" || locale === "fr" ? locale : "en") as
     | "en"
     | "de"
@@ -73,7 +75,7 @@ export default async function PressPage({
       value: "Diambilay Business Center (DBC International) · Lubumbashi, DR Congo",
     },
     {
-      label: { en: "France entity", de: "Einheit Frankreich", fr: "Entité France" }[l],
+      label: { en: "Partner in France", de: "Partner in Frankreich", fr: "Partenaire en France" }[l],
       value: "DBC France SAS · SIREN 940 839 145 · Herblay-sur-Seine · 2025",
     },
     {
@@ -149,7 +151,7 @@ export default async function PressPage({
                 <span aria-hidden>↗</span>
               </a>
               <a
-                href={`mailto:jay@dbc-germany.com?subject=${encodeURIComponent("DBC press assets request")}`}
+                href={`mailto:${pressEmail}?subject=${encodeURIComponent("DBC press assets request")}`}
                 className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
               >
                 {l === "de"
@@ -169,10 +171,10 @@ export default async function PressPage({
           <p className="mt-3 text-muted-foreground">{copy.contactBody}</p>
           <p className="mt-4">
             <a
-              href="mailto:jay@dbc-germany.com"
+              href={`mailto:${pressEmail}`}
               className="text-primary hover:text-primary/80"
             >
-              jay@dbc-germany.com
+              {pressEmail}
             </a>
           </p>
           </Reveal>

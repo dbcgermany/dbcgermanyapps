@@ -22,6 +22,7 @@ import { FunnelFinalCta } from "@/components/funnel/funnel-final-cta";
 import { FunnelStickyCta } from "@/components/funnel/funnel-sticky-cta";
 import { WizardShell } from "../../services/incubation/apply/wizard/wizard-shell";
 import { buildPageMetadata } from "@/lib/seo";
+import { TICKETS_URL } from "@/lib/links";
 
 // Revalidate the funnel page every minute so admin edits to copy, pricing,
 // or linked events propagate without hammering the DB on every request.
@@ -243,9 +244,6 @@ export default async function FunnelBySlugPage({
 
   const labels = await loadFunnelPageLabels(l);
 
-  const ticketsOrigin =
-    process.env.NEXT_PUBLIC_TICKETS_URL || "https://tickets.dbc-germany.com";
-
   const scrollAnchor = "apply";
   // External-link funnels without a linked event point the hero CTA straight
   // at cta_href. Linked-event funnels scroll to #pricing. Embedded (wizard /
@@ -336,7 +334,7 @@ export default async function FunnelBySlugPage({
           eventSlug={linkedEvent.slug}
           funnelSlug={row.slug}
           funnelId={row.id}
-          ticketsOrigin={ticketsOrigin}
+          ticketsOrigin={TICKETS_URL}
           locale={l}
           eyebrow={labels.pricing.eyebrow}
           title={labels.pricing.title}

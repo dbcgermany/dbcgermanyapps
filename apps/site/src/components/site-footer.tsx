@@ -10,6 +10,7 @@ import {
 import { NewsletterFooterSignup } from "./newsletter-footer-signup";
 import { BRAND, CookieSettingsButton } from "@dbc/ui";
 import type { LiveSections } from "@/lib/live-sections";
+import { APP_LINKS, TICKETS_URL } from "@/lib/links";
 
 export async function SiteFooter({
   locale,
@@ -22,9 +23,6 @@ export async function SiteFooter({
   const tNav = await getTranslations({ locale, namespace: "site.nav" });
   const tAff = await getTranslations({ locale, namespace: "site.affiliation" });
   const info = await getCompanyInfo();
-
-  const ticketsUrl =
-    process.env.NEXT_PUBLIC_TICKETS_URL ?? "https://tickets.dbc-germany.com";
 
   const brandName = info?.brand_name || BRAND.wordmarkAlt;
   // Parent-org (Diambilay) logo for the footer affiliation chip only.
@@ -69,6 +67,21 @@ export async function SiteFooter({
             </p>
 
             <NewsletterFooterSignup locale={locale} />
+
+            {APP_LINKS.length > 0 && (
+              <ul className="mt-6 flex flex-wrap gap-3 text-xs">
+                {APP_LINKS.map(({ key, url }) => (
+                  <li key={key}>
+                    <a
+                      href={url}
+                      className="rounded-full border border-border px-3 py-1 text-foreground hover:border-primary/40 hover:text-primary"
+                    >
+                      {t(`app.${key}`)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
 
             {socials.length > 0 && (
               <ul className="mt-6 flex flex-wrap gap-3 text-xs">
@@ -284,7 +297,7 @@ export async function SiteFooter({
               {live.events && (
                 <li>
                   <a
-                    href={ticketsUrl}
+                    href={TICKETS_URL}
                     className="text-foreground hover:text-primary"
                   >
                     {tNav("tickets")}

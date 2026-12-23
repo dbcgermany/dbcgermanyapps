@@ -7,6 +7,7 @@ import { seoFromI18n } from "@/lib/seo";
 import { DBC } from "@/lib/dbc-assets";
 import { getLiveSections } from "@/lib/live-sections";
 import { ServiceIconBadge } from "@/components/service-icon-badge";
+import { TICKETS_URL } from "@/lib/links";
 
 export async function generateMetadata({
   params,
@@ -158,7 +159,10 @@ export default async function ServicesHubPage({
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
           {entryPoints.map(
             (key, i) => {
-              const href = t(`services.germanyBand.items.${key}.href`);
+              const href =
+                key === "tickets"
+                  ? TICKETS_URL
+                  : t(`services.germanyBand.items.${key}.href`);
               const external = href.startsWith("http");
               const localHref = external ? href : `/${locale}${href}`;
               return (

@@ -16,7 +16,7 @@ import {
 } from "@/components/about/about-sections";
 import { TeamPreviewStrip } from "@/components/about/team-preview-strip";
 import type { TeamMemberCardData } from "@/components/team/team-member-card";
-import { WhereWeOperateMap } from "@/components/where-we-operate-map";
+import { AboutLocations } from "@/components/about-locations";
 
 // Admin edits to company_info / team_members fire pingRevalidate on
 // /about so the minute TTL is mostly defensive.
@@ -227,72 +227,21 @@ export default async function AboutPage({
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="grid items-center gap-12 md:grid-cols-2">
-              <div className="order-last md:order-first">
-                <WhereWeOperateMap
-                  ariaLabel={
-                    l === "de"
-                      ? "Karte der DBC-Standorte: Lubumbashi, Düsseldorf und Herblay-sur-Seine."
-                      : l === "fr"
-                        ? "Carte des bureaux DBC : Lubumbashi, Düsseldorf et Herblay-sur-Seine."
-                        : "Map showing DBC offices in Lubumbashi, Düsseldorf and Herblay-sur-Seine."
-                  }
-                />
-              </div>
-              <div>
-                <h2 className="font-heading text-2xl font-bold">
-                  {l === "de"
-                    ? "Wo wir sind"
-                    : l === "fr"
-                      ? "Où nous sommes"
-                      : "Where we operate"}
-                </h2>
-                <ul className="mt-4 space-y-4 text-base">
-                  <li className="flex items-start gap-3">
-                    <span aria-hidden className="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent" />
-                    <span>
-                      <strong>DBC International</strong>
-                      <br />
-                      378, Av Likasi, Lubumbashi,{" "}
-                      {l === "de"
-                        ? "Demokratische Republik Kongo"
-                        : l === "fr"
-                          ? "République démocratique du Congo"
-                          : "Democratic Republic of the Congo"}
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span aria-hidden className="mt-1 h-2 w-2 shrink-0 rounded-full bg-primary" />
-                    <span>
-                      <strong>
-                        {[company?.legal_name, company?.legal_form]
-                          .filter(Boolean)
-                          .join(" ") || "DBC Germany UG (haftungsbeschränkt)"}
-                      </strong>
-                      <br />
-                      {[
-                        company?.office_line1,
-                        [company?.office_postal_code, company?.office_city]
-                          .filter(Boolean)
-                          .join(" "),
-                      ]
-                        .filter(Boolean)
-                        .join(", ") || "Speditionstraße 15a, 40221 Düsseldorf"}
-                      , {l === "de" ? "Deutschland" : l === "fr" ? "Allemagne" : "Germany"}
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span aria-hidden className="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent/70" />
-                    <span>
-                      <strong>DBC France SAS</strong>
-                      <br />
-                      43 Avenue du Gros Chêne, 95220 Herblay-sur-Seine,{" "}
-                      {l === "de" ? "Frankreich" : "France"}
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </div>
+            <AboutLocations
+              locale={locale}
+              companyName={
+                [company?.legal_name, company?.legal_form].filter(Boolean).join(" ") ||
+                "DBC Germany UG (haftungsbeschränkt)"
+              }
+              companyAddress={
+                [
+                  company?.office_line1,
+                  [company?.office_postal_code, company?.office_city].filter(Boolean).join(" "),
+                ]
+                  .filter(Boolean)
+                  .join(", ") || "Speditionstraße 15a, 40221 Düsseldorf"
+              }
+            />
           </Reveal>
         </div>
       </section>

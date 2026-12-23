@@ -2554,12 +2554,12 @@
           "tickets": {
             "title": "Veranstaltungstickets",
             "body": "Öffentlicher Ticketverkauf für die nächste Konferenz und Masterclasses.",
-            "cta": "Tickets sichern",
-            "href": "https://tickets.dbc-germany.com"
+            "cta": "Tickets sichern"
           }
         }
       },
-      "learnMore": "Mehr erfahren"
+      "learnMore": "Mehr erfahren",
+      "openInApp": "In der App starten"
     },
     "events": {
       "eyebrow": "Demnächst",
@@ -2582,6 +2582,16 @@
       "body": "DBC ist der Unternehmens-Inkubator und Accelerator, den Dr. Jean-Clément Diambilay gegründet hat, um afrikanische Unternehmer von der Idee zum investierbaren Unternehmen zu bringen — Inkubation, Investorenvorbereitung, Mentoring und Kurse. DBC Germany ist ein eigenständiges Unternehmen in Düsseldorf und begleitet Gründer, die zwischen Europa und Afrika arbeiten.",
       "conviction": "Unser Anspruch am Diambilay Business Center ist es, ein Ökosystem zu schaffen, das Innovation, Kompetenzentwicklung und nachhaltige Wertschöpfung fördert.",
       "convictionAttribution": "Dr. Jean-Clément Diambilay · Forum Richesses d'Afrique, Paris 2025",
+      "locations": {
+        "mapLabel": "Karte: unser Büro in Düsseldorf und unsere Partner in Lubumbashi und Herblay-sur-Seine.",
+        "ownTitle": "Unser Büro",
+        "partnersTitle": "Unsere Partner",
+        "countries": {
+          "germany": "Deutschland",
+          "drCongo": "Demokratische Republik Kongo",
+          "france": "Frankreich"
+        }
+      },
       "founder": {
         "heading": "Über Dr. Jean-Clément Diambilay",
         "role": "Gründer · Diambilay Business Center",
@@ -2648,6 +2658,11 @@
       "cookiePolicy": "Cookie-Richtlinie",
       "rights": "Alle Rechte vorbehalten.",
       "parentOrg": "Eigenständiges Unternehmen mit Sitz in Düsseldorf.",
+      "app": {
+        "web": "App im Browser",
+        "appStore": "App Store",
+        "googlePlay": "Google Play"
+      },
       "presence": "Wir sind international"
     },
     "cta": {
@@ -2759,7 +2774,7 @@
     "intros": {
       "news": "Das Journal von DBC Germany berichtet über die afrikanisch verwurzelte Business-Community in Europa — Gründer-Stories, Policy-Briefings, Kapital-Updates und Longreads zu den Unternehmen, die die Diaspora-Wirtschaft prägen. Notizen aus Düsseldorf, Berlin, Paris und Lubumbashi sowie Berichte zu unseren Veranstaltungen und Programmen. Wir publizieren in drei Sprachen; deutsche und französische Fassungen folgen der englischen in der Regel innerhalb weniger Tage. Newsletter unter /newsletter abonnieren, um einen kuratierten Brief pro Woche zu erhalten — das Archiv liegt unten.",
       "team": "Unser Büro in Düsseldorf leitet Inkubation, Investorenvorbereitung, Kurse, Mentoring und Veranstaltungen. Mit diesen Personen arbeiten Sie, wenn Sie sich für ein Programm bewerben, eine Partnerschaft vorschlagen oder zu einer Veranstaltung kommen.",
-      "contact": "DBC Germany erreichen Sie über den Kanal, der zu Ihrem Anliegen passt. Presse- und Medienanfragen gehen an die Presse-Adresse; wir antworten werktags innerhalb von 24 Stunden. Bewerbungen für die Inkubation und unsere Programme liegen unter /services/incubation/apply und landen direkt in der Sichtungsliste. Partnerschaften und Sponsoring gehen über das Formular unten oder an jay@dbc-germany.com. Für alles andere (allgemeine Fragen, Speaker-Vorschläge, nicht zeitkritische Medienanfragen) erreicht das Formular unten die richtige Person noch am selben Tag."
+      "contact": "DBC Germany erreichen Sie über den Kanal, der zu Ihrem Anliegen passt. Presse- und Medienanfragen gehen an die Presse-Adresse; wir antworten werktags innerhalb von 24 Stunden. Bewerbungen für die Inkubation und unsere Programme liegen unter /services/incubation/apply und landen direkt in der Sichtungsliste. Partnerschaften und Sponsoring gehen über das Formular unten oder an info@dbc-germany.com. Für alles andere (allgemeine Fragen, Speaker-Vorschläge, nicht zeitkritische Medienanfragen) erreicht das Formular unten die richtige Person noch am selben Tag."
     },
     "notFound": {
       "eyebrow": "Spur verloren",

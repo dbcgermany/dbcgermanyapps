@@ -12,6 +12,7 @@ import { toLocale } from "@/lib/news";
 import { DBC } from "@/lib/dbc-assets";
 import { ServiceIconBadge } from "@/components/service-icon-badge";
 import { TestimonialsSection } from "@/components/testimonials-section";
+import { TICKETS_URL } from "@/lib/links";
 
 export const revalidate = 60;
 
@@ -69,9 +70,6 @@ export default async function HomePage({
     getCompanyInfo(),
     getFeaturedSiteTestimonials(3),
   ]);
-
-  const ticketsUrl =
-    process.env.NEXT_PUBLIC_TICKETS_URL ?? "https://tickets.dbc-germany.com";
 
   const heroOverlayText =
     company?.[`home_hero_overlay_text_${toLocale(locale)}`] ??
@@ -269,7 +267,7 @@ export default async function HomePage({
                 </p>
               </div>
               <a
-                href={ticketsUrl}
+                href={TICKETS_URL}
                 className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary/80"
               >
                 {t("events.cta")}
@@ -289,7 +287,7 @@ export default async function HomePage({
                       (event.event_branch as EventBranch) ?? "dbc_germany",
                     external_url: event.external_url ?? null,
                   },
-                  `${ticketsUrl}/${locale}/events/${event.slug}`
+                  `${TICKETS_URL}/${locale}/events/${event.slug}`
                 );
                 return (
                   <Reveal key={event.id} delay={Math.min(i, 5) * 60} className="h-full">

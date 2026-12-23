@@ -9,6 +9,7 @@ import {
   Section,
 } from "@dbc/ui";
 import { seoFromI18n } from "@/lib/seo";
+import { getCompanyInfo } from "@/lib/company-info";
 
 export async function generateMetadata({
   params,
@@ -114,6 +115,7 @@ export default async function PartnersPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const email = (await getCompanyInfo())?.primary_email ?? "";
   const l = (locale === "de" || locale === "fr" ? locale : "en") as
     | "en"
     | "de"
@@ -185,7 +187,7 @@ export default async function PartnersPage({
         <Reveal>
         <div className="mt-14 flex flex-wrap gap-3">
           <LinkButton
-            href={`mailto:jay@dbc-germany.com?subject=${encodeURIComponent(
+            href={`mailto:${email}?subject=${encodeURIComponent(
               "DBC Germany event sponsorship"
             )}`}
           >

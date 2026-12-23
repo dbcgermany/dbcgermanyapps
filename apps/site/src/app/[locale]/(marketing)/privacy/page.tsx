@@ -7,6 +7,7 @@ import {
   LegalPageShell,
   type LegalLocale,
 } from "@dbc/legal";
+import { TICKETS_URL } from "@/lib/links";
 
 // ISR: reads company_info from the DB → follows the site's standard
 // revalidate window (company-info saves also path-revalidate this route).
@@ -45,7 +46,7 @@ export default async function PrivacyPage({
           locale={l}
           siteUrl={SITE_URL}
           marketingSiteUrl={SITE_URL}
-          ticketsSiteUrl="https://tickets.dbc-germany.com"
+          ticketsSiteUrl={TICKETS_URL}
         />
     </LegalPageShell>
   );

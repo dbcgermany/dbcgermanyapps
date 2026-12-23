@@ -7,6 +7,7 @@ import { JsonLd, itemListJsonLd } from "@/lib/json-ld";
 import { getUpcomingEvents } from "@/lib/queries";
 import { getFeaturedSiteTestimonials } from "@/lib/site-testimonials";
 import { TestimonialsSection } from "@/components/testimonials-section";
+import { TICKETS_URL } from "@/lib/links";
 
 export const revalidate = 60;
 
@@ -31,9 +32,6 @@ export default async function EventsPage({
     getFeaturedSiteTestimonials(3),
   ]);
 
-  const ticketsUrl =
-    process.env.NEXT_PUBLIC_TICKETS_URL ?? "https://tickets.dbc-germany.com";
-
   const l = (locale === "de" || locale === "fr" ? locale : "en") as
     | "en"
     | "de"
@@ -48,7 +46,7 @@ export default async function EventsPage({
             url:
               e.event_branch === "other" && e.external_url
                 ? e.external_url
-                : `${ticketsUrl}/${locale}/events/${e.slug}`,
+                : `${TICKETS_URL}/${locale}/events/${e.slug}`,
           }))
         )
       : null;
@@ -98,7 +96,7 @@ export default async function EventsPage({
                 event_branch: (event.event_branch as EventBranch) ?? "dbc_germany",
                 external_url: event.external_url ?? null,
               },
-              `${ticketsUrl}/${locale}/events/${event.slug}`
+              `${TICKETS_URL}/${locale}/events/${event.slug}`
             );
             return (
               <Reveal key={event.id} delay={Math.min(i, 5) * 60} className="h-full">
@@ -158,7 +156,7 @@ export default async function EventsPage({
       {events.length > 0 && (
         <div className="mt-16 flex justify-center">
           <a
-            href={ticketsUrl}
+            href={TICKETS_URL}
             className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold hover:bg-muted"
           >
             {t("nav.tickets")}

@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
 import { BRAND, LocaleSwitch, ThemeToggle } from "@dbc/ui";
 import type { LiveSections } from "@/lib/live-sections";
+import { TICKETS_URL } from "@/lib/links";
 
 export function SiteHeader({
   locale,
@@ -36,9 +37,6 @@ export function SiteHeader({
     { href: `/${locale}/team`, label: t("team") },
     { href: `/${locale}/contact`, label: t("contact") },
   ];
-
-  const ticketsUrl =
-    process.env.NEXT_PUBLIC_TICKETS_URL ?? "https://tickets.dbc-germany.com";
 
   return (
     <header
@@ -100,7 +98,7 @@ export function SiteHeader({
           </Link>
           {live.events && (
             <a
-              href={ticketsUrl}
+              href={TICKETS_URL}
               className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
             >
               {t("tickets")}
@@ -149,7 +147,7 @@ export function SiteHeader({
             </Link>
             {live.events && (
               <a
-                href={ticketsUrl}
+                href={TICKETS_URL}
                 onClick={() => setOpen(false)}
                 className="mt-2 inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
               >

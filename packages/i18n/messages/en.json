@@ -2554,12 +2554,12 @@
           "tickets": {
             "title": "Event tickets",
             "body": "Public ticket sales for the next conference and masterclasses.",
-            "cta": "Get tickets",
-            "href": "https://tickets.dbc-germany.com"
+            "cta": "Get tickets"
           }
         }
       },
-      "learnMore": "Learn more"
+      "learnMore": "Learn more",
+      "openInApp": "Start in the app"
     },
     "events": {
       "eyebrow": "Upcoming",
@@ -2582,6 +2582,16 @@
       "body": "DBC is the business incubator and accelerator founded by Dr. Jean-Clément Diambilay to take African entrepreneurs from idea to investable business — incubation, investor preparation, mentorship and courses. DBC Germany is an independent company based in Düsseldorf, supporting founders working between Europe and Africa.",
       "conviction": "Our ambition at the Diambilay Business Center is to build an ecosystem that fosters innovation, skills development and the creation of sustainable value.",
       "convictionAttribution": "Dr. Jean-Clément Diambilay · Forum Richesses d'Afrique, Paris 2025",
+      "locations": {
+        "mapLabel": "Map: our office in Düsseldorf and our partners in Lubumbashi and Herblay-sur-Seine.",
+        "ownTitle": "Our office",
+        "partnersTitle": "Our partners",
+        "countries": {
+          "germany": "Germany",
+          "drCongo": "Democratic Republic of the Congo",
+          "france": "France"
+        }
+      },
       "founder": {
         "heading": "About Dr. Jean-Clément Diambilay",
         "role": "Founder · Diambilay Business Center",
@@ -2648,6 +2658,11 @@
       "cookiePolicy": "Cookie Policy",
       "rights": "All rights reserved.",
       "parentOrg": "An independent company based in Düsseldorf.",
+      "app": {
+        "web": "App in the browser",
+        "appStore": "App Store",
+        "googlePlay": "Google Play"
+      },
       "presence": "We are international"
     },
     "cta": {
@@ -2759,7 +2774,7 @@
     "intros": {
       "news": "The DBC Germany journal covers the African-rooted business community in Europe — founder stories, policy briefs, capital updates, and long-form pieces on the companies shaping the diaspora economy. Expect notes from the ground in Düsseldorf, Berlin, Paris, and Lubumbashi, alongside reporting on our events and programmes. We publish in three languages; German and French versions usually follow the English one within a few days. Subscribe to the newsletter on /newsletter to get one curated brief per week — the archive lives below.",
       "team": "Our Düsseldorf office runs incubation, investor preparation, courses, mentoring and events. These are the people you work with when you apply to a programme, propose a partnership or come to an event.",
-      "contact": "Reach DBC Germany via whichever channel matches your query. Press and media enquiries go to the press desk; we respond within 24 hours on weekdays. Incubation and programme applications live on /services/incubation/apply and land directly in our review queue. Partnership and sponsorship conversations go through the form below or to jay@dbc-germany.com. For everything else (general questions, speaker suggestions, non-urgent media queries) the form below reaches the right person the same day."
+      "contact": "Reach DBC Germany via whichever channel matches your query. Press and media enquiries go to the press desk; we respond within 24 hours on weekdays. Incubation and programme applications live on /services/incubation/apply and land directly in our review queue. Partnership and sponsorship conversations go through the form below or to info@dbc-germany.com. For everything else (general questions, speaker suggestions, non-urgent media queries) the form below reaches the right person the same day."
     },
     "notFound": {
       "eyebrow": "Lost the trail",

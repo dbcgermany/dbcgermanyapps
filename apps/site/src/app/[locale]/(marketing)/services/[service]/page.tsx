@@ -8,6 +8,7 @@ import { Reveal } from "@dbc/ui";
 import { seoFromI18n } from "@/lib/seo";
 import { JsonLd, serviceJsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import { DBC } from "@/lib/dbc-assets";
+import { appServiceUrl } from "@/lib/links";
 
 const SERVICE_PAGE_KEY: Record<string, string> = {
   incubation: "servicesIncubation",
@@ -68,6 +69,8 @@ export default async function ServiceDetailPage({
   const t = await getTranslations({ locale, namespace: "site" });
   const bullets = t.raw(`services.${service}.bullets`) as string[];
 
+  const appUrl = appServiceUrl(service);
+
   const serviceSchema = serviceJsonLd({
     name: t(`services.${service}.title`),
     description: t(`services.${service}.long`),
@@ -127,7 +130,14 @@ export default async function ServiceDetailPage({
 
           <Reveal>
           <div className="mt-10 flex flex-wrap gap-3">
-            {service === "elearning" ? (
+            {appUrl ? (
+              <a
+                href={appUrl}
+                className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90"
+              >
+                {t("services.openInApp")}
+              </a>
+            ) : service === "elearning" ? (
               <a
                 href="https://richessesdafriquebydbc.podia.com/"
                 target="_blank"
