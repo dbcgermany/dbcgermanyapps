@@ -66,11 +66,11 @@ export default async function PressPage({
   const facts = [
     {
       label: {
-        en: "Parent organisation",
-        de: "Muttergesellschaft",
-        fr: "Organisation mère",
+        en: "Strategic partner",
+        de: "Strategischer Partner",
+        fr: "Partenaire stratégique",
       }[l],
-      value: "Diambilay Business Center · Lubumbashi, DR Congo · 2021",
+      value: "Diambilay Business Center (DBC International) · Lubumbashi, DR Congo",
     },
     {
       label: { en: "France entity", de: "Einheit Frankreich", fr: "Entité France" }[l],
@@ -78,9 +78,9 @@ export default async function PressPage({
     },
     {
       label: {
-        en: "Germany entity",
-        de: "Einheit Deutschland",
-        fr: "Entité Allemagne",
+        en: "Company",
+        de: "Unternehmen",
+        fr: "Entreprise",
       }[l],
       value: "DBC Germany UG · Düsseldorf · 2026",
     },
