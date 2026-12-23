@@ -1,6 +1,6 @@
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { hasPublishedNews } from "@/lib/news";
+import { getLiveSections } from "@/lib/live-sections";
 
 // Marketing chrome (sticky nav, multi-column footer). Funnel pages under
 // `[locale]/(funnels)/*` use their own minimal chrome instead so that
@@ -13,12 +13,12 @@ export default async function MarketingLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const showNews = await hasPublishedNews();
+  const live = await getLiveSections();
   return (
     <>
-      <SiteHeader locale={locale} showNews={showNews} />
+      <SiteHeader locale={locale} live={live} />
       <main>{children}</main>
-      <SiteFooter locale={locale} showNews={showNews} />
+      <SiteFooter locale={locale} live={live} />
     </>
   );
 }

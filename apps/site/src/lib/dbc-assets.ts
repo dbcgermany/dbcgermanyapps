@@ -9,10 +9,6 @@ const FORUM = "/brand/forum" as const;
 
 export const DBC = {
   parentSite: "https://diambilaybusinesscenter.com",
-  sisterSites: {
-    richesses: "https://www.richessesdafriquebydbc.com",
-    academie: "https://academieinvestirenafrique.fr",
-  },
   logo: "/brand/dbc-icon.svg",
   logoDownload: "/brand/dbc-logo.svg",
   hero: {

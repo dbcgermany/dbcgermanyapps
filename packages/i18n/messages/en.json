@@ -2446,9 +2446,7 @@
     },
     "affiliation": {
       "badge": "Independent company · DBC brand",
-      "footer": "DBC Germany is an independent company based in Düsseldorf. We share the DBC brand with Diambilay Business Center, founded in Lubumbashi by Dr Jean-Clément Diambilay.",
-      "sisterRichesses": "Richesses d'Afrique",
-      "sisterAcademie": "Académie Investir en Afrique"
+      "footer": "DBC Germany is an independent company based in Düsseldorf. We share the DBC brand with Diambilay Business Center, founded in Lubumbashi by Dr Jean-Clément Diambilay."
     },
     "hero": {
       "tag": "Business incubator and accelerator · Düsseldorf",
@@ -2535,7 +2533,7 @@
       "germanyBand": {
         "eyebrow": "DBC Germany",
         "title": "How to get in.",
-        "subtitle": "Four ways to plug into DBC's catalogue — built and run from Düsseldorf.",
+        "subtitle": "Your ways into the programmes DBC Germany runs in Düsseldorf.",
         "items": {
           "meetups": {
             "title": "Quarterly founder meetups",
@@ -2571,9 +2569,7 @@
       "subtitle": "Live moments built for founders, investors and the diaspora shaping Africa's economy.",
       "cta": "See all events",
       "noUpcoming": "The next date is not set yet. We will announce it in our newsletter.",
-      "sisterBadge": "Sister event",
-      "noUpcomingTitle": "Next event to be announced",
-      "noUpcomingCta": "Subscribe to the newsletter"
+      "sisterBadge": "Sister event"
     },
     "testimonials": {
       "eyebrow": "Voices from the network",
@@ -2772,7 +2768,7 @@
       "title": "We can't find that page.",
       "description": "The page you're after may have moved, been archived, or never existed. Here's where to go next.",
       "home": "Home",
-      "events": "Events",
+      "services": "Services",
       "contact": "Contact us"
     },
     "careers": {

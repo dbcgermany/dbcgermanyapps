@@ -6,13 +6,14 @@ import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
 import { BRAND, LocaleSwitch, ThemeToggle } from "@dbc/ui";
+import type { LiveSections } from "@/lib/live-sections";
 
 export function SiteHeader({
   locale,
-  showNews,
+  live,
 }: {
   locale: string;
-  showNews: boolean;
+  live: LiveSections;
 }) {
   const t = useTranslations("site.nav");
   const tTheme = useTranslations("site.theme");
@@ -29,8 +30,8 @@ export function SiteHeader({
 
   const primary: Array<{ href: string; label: string }> = [
     { href: `/${locale}/services`, label: t("services") },
-    { href: `/${locale}/events`, label: t("events") },
-    ...(showNews ? [{ href: `/${locale}/news`, label: t("news") }] : []),
+    ...(live.events ? [{ href: `/${locale}/events`, label: t("events") }] : []),
+    ...(live.news ? [{ href: `/${locale}/news`, label: t("news") }] : []),
     { href: `/${locale}/about`, label: t("about") },
     { href: `/${locale}/team`, label: t("team") },
     { href: `/${locale}/contact`, label: t("contact") },
@@ -97,12 +98,14 @@ export function SiteHeader({
             />
             <span className="relative">{t("apply")}</span>
           </Link>
-          <a
-            href={ticketsUrl}
-            className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
-          >
-            {t("tickets")}
-          </a>
+          {live.events && (
+            <a
+              href={ticketsUrl}
+              className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+            >
+              {t("tickets")}
+            </a>
+          )}
         </div>
 
         <button
@@ -144,13 +147,15 @@ export function SiteHeader({
               />
               <span className="relative">{t("apply")}</span>
             </Link>
-            <a
-              href={ticketsUrl}
-              onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
-            >
-              {t("tickets")}
-            </a>
+            {live.events && (
+              <a
+                href={ticketsUrl}
+                onClick={() => setOpen(false)}
+                className="mt-2 inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
+              >
+                {t("tickets")}
+              </a>
+            )}
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <LocaleSwitch currentLocale={locale} />
               <ThemeToggle

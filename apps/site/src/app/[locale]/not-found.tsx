@@ -12,7 +12,7 @@ export default async function NotFound() {
       description={t("description")}
       actions={[
         { label: t("home"), href: `/${locale}`, variant: "primary" },
-        { label: t("events"), href: `/${locale}/events`, variant: "secondary" },
+        { label: t("services"), href: `/${locale}/services`, variant: "secondary" },
         { label: t("contact"), href: `/${locale}/contact`, variant: "ghost" },
       ]}
     />

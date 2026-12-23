@@ -254,58 +254,30 @@ export default async function HomePage({
       )}
 
       {/* Events teaser ---------------------------------------------------- */}
-      <section className="border-y border-border bg-muted/40 py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                {t("events.eyebrow")}
-              </p>
-              <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
-                {t("events.title")}
-              </h2>
-              <p className="mt-4 text-muted-foreground">
-                {t("events.subtitle")}
-              </p>
-            </div>
-            <a
-              href={ticketsUrl}
-              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary/80"
-            >
-              {t("events.cta")}
-              <span aria-hidden>&rarr;</span>
-            </a>
-          </div>
-
-          {events.length === 0 ? (
-            <div className="mt-12 grid overflow-hidden rounded-2xl border border-border bg-background md:grid-cols-2">
-              <div className="relative aspect-4/3 w-full md:aspect-auto">
-                <Image
-                  src={DBC.photo.eventFallback}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-linear-to-r from-transparent via-background/10 to-background/80" />
-              </div>
-              <div className="flex flex-col justify-center p-8 sm:p-12">
-                <h3 className="font-heading text-2xl font-bold sm:text-3xl">
-                  {t("events.noUpcomingTitle")}
-                </h3>
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                  {t("events.noUpcoming")}
+      {events.length > 0 && (
+        <section className="border-y border-border bg-muted/40 py-24 sm:py-32">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                  {t("events.eyebrow")}
                 </p>
-                <Link
-                  href={`/${locale}/newsletter`}
-                  className="mt-6 inline-flex w-fit rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90"
-                >
-                  {t("events.noUpcomingCta")}
-                </Link>
+                <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+                  {t("events.title")}
+                </h2>
+                <p className="mt-4 text-muted-foreground">
+                  {t("events.subtitle")}
+                </p>
               </div>
+              <a
+                href={ticketsUrl}
+                className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary/80"
+              >
+                {t("events.cta")}
+                <span aria-hidden>&rarr;</span>
+              </a>
             </div>
-          ) : (
+
             <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {events.map((event, i) => {
                 const titleKey = `title_${locale}` as keyof typeof event;
@@ -371,9 +343,9 @@ export default async function HomePage({
                 );
               })}
             </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       {/* About snippet --------------------------------------------------- */}
       <section className="py-24 sm:py-32">

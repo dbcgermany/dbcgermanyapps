@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Card, Container, Eyebrow, Heading, Reveal, Section } from "@dbc/ui";
 import { seoFromI18n } from "@/lib/seo";
 import { JsonLd, faqJsonLd } from "@/lib/json-ld";
+import { getLiveSections } from "@/lib/live-sections";
 
 export async function generateMetadata({
   params,
@@ -15,6 +16,8 @@ export async function generateMetadata({
 type Qa = {
   q: { en: string; de: string; fr: string };
   a: { en: string; de: string; fr: string };
+  /** Show only while an event is published, or only while none is. */
+  when?: "event" | "noEvent";
 };
 
 const SECTIONS: Array<{
@@ -29,6 +32,7 @@ const SECTIONS: Array<{
     },
     qas: [
       {
+        when: "noEvent",
         q: {
           en: "When is your next event?",
           de: "Wann ist Ihre nächste Veranstaltung?",
@@ -41,6 +45,7 @@ const SECTIONS: Array<{
         },
       },
       {
+        when: "event",
         q: {
           en: "Can I get a refund?",
           de: "Kann ich mein Ticket erstatten lassen?",
@@ -53,6 +58,7 @@ const SECTIONS: Array<{
         },
       },
       {
+        when: "event",
         q: {
           en: "Can I transfer my ticket to a colleague?",
           de: "Kann ich mein Ticket an Kollegen übertragen?",
@@ -157,8 +163,15 @@ export default async function FaqPage({
     | "de"
     | "fr";
 
+  const live = await getLiveSections();
+  const hidden = live.events ? "noEvent" : "event";
+  const sections = SECTIONS.map((section) => ({
+    ...section,
+    qas: section.qas.filter((qa) => qa.when !== hidden),
+  }));
+
   const faqSchema = faqJsonLd(
-    SECTIONS.flatMap((section) =>
+    sections.flatMap((section) =>
       section.qas.map((qa) => ({ question: qa.q[l], answer: qa.a[l] }))
     )
   );
@@ -179,7 +192,7 @@ export default async function FaqPage({
         </Reveal>
 
         <div className="mt-12 space-y-12">
-          {SECTIONS.map((section) => (
+          {sections.map((section) => (
             <section key={section.title.en}>
               <Reveal>
                 <Heading level={3}>{section.title[l]}</Heading>

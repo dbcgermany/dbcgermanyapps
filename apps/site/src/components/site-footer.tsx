@@ -9,13 +9,14 @@ import {
 } from "@/lib/company-info";
 import { NewsletterFooterSignup } from "./newsletter-footer-signup";
 import { BRAND, CookieSettingsButton } from "@dbc/ui";
+import type { LiveSections } from "@/lib/live-sections";
 
 export async function SiteFooter({
   locale,
-  showNews,
+  live,
 }: {
   locale: string;
-  showNews: boolean;
+  live: LiveSections;
 }) {
   const t = await getTranslations({ locale, namespace: "site.footer" });
   const tNav = await getTranslations({ locale, namespace: "site.nav" });
@@ -142,22 +143,6 @@ export async function SiteFooter({
                   >
                     diambilaybusinesscenter.com
                   </a>
-                  <a
-                    href={DBC.sisterSites.richesses}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-primary"
-                  >
-                    {tAff("sisterRichesses")}
-                  </a>
-                  <a
-                    href={DBC.sisterSites.academie}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-primary"
-                  >
-                    {tAff("sisterAcademie")}
-                  </a>
                 </div>
               </div>
             </div>
@@ -201,14 +186,16 @@ export async function SiteFooter({
                   {tNav("mentorship")}
                 </Link>
               </li>
-              <li>
-                <Link
-                  href={`/${locale}/events`}
-                  className="text-foreground hover:text-primary"
-                >
-                  {tNav("events")}
-                </Link>
-              </li>
+              {live.events && (
+                <li>
+                  <Link
+                    href={`/${locale}/events`}
+                    className="text-foreground hover:text-primary"
+                  >
+                    {tNav("events")}
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link
                   href={`/${locale}/services/elearning`}
@@ -242,7 +229,7 @@ export async function SiteFooter({
                   {tNav("team")}
                 </Link>
               </li>
-              {showNews && (
+              {live.news && (
                 <li>
                   <Link
                     href={`/${locale}/news`}
@@ -268,14 +255,16 @@ export async function SiteFooter({
                   {tNav("partners")}
                 </Link>
               </li>
-              <li>
-                <Link
-                  href={`/${locale}/careers`}
-                  className="text-foreground hover:text-primary"
-                >
-                  {tNav("careers")}
-                </Link>
-              </li>
+              {live.jobs && (
+                <li>
+                  <Link
+                    href={`/${locale}/careers`}
+                    className="text-foreground hover:text-primary"
+                  >
+                    {tNav("careers")}
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link
                   href={`/${locale}/faq`}
@@ -292,14 +281,16 @@ export async function SiteFooter({
                   {tNav("contact")}
                 </Link>
               </li>
-              <li>
-                <a
-                  href={ticketsUrl}
-                  className="text-foreground hover:text-primary"
-                >
-                  {tNav("tickets")}
-                </a>
-              </li>
+              {live.events && (
+                <li>
+                  <a
+                    href={ticketsUrl}
+                    className="text-foreground hover:text-primary"
+                  >
+                    {tNav("tickets")}
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 

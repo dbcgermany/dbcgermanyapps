@@ -1,4 +1,3 @@
-import { cache } from "react";
 import { createReadClient } from "@dbc/supabase/server";
 import { DBC } from "@/lib/dbc-assets";
 import type { NewsCardData } from "@/components/news-card";
@@ -227,19 +226,6 @@ export async function fetchNewsCategories(): Promise<NewsCategoryRow[]> {
     .order("sort_order", { ascending: true });
   return (data ?? []) as unknown as NewsCategoryRow[];
 }
-
-/**
- * Whether any article is published. The menu, the footer and the sitemap leave
- * the news section out while there is none. If the database does not answer, the
- * links stay.
- */
-export const hasPublishedNews = cache(async (): Promise<boolean> => {
-  const { count, error } = await createReadClient()
-    .from("news_posts")
-    .select("id", { count: "exact", head: true })
-    .eq("is_published", true);
-  return error !== null || (count ?? 0) > 0;
-});
 
 export async function fetchPublishedPosts(limit = 30): Promise<RawPost[]> {
   const supabase = createReadClient();

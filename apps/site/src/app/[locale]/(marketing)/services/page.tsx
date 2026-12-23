@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { Reveal } from "@dbc/ui";
 import { seoFromI18n } from "@/lib/seo";
 import { DBC } from "@/lib/dbc-assets";
+import { getLiveSections } from "@/lib/live-sections";
 import { ServiceIconBadge } from "@/components/service-icon-badge";
 
 export async function generateMetadata({
@@ -56,6 +57,13 @@ export default async function ServicesHubPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "site" });
+  const live = await getLiveSections();
+  const entryPoints = [
+    "meetups",
+    "incubator",
+    "investors",
+    ...(live.events ? (["tickets"] as const) : []),
+  ] as const;
 
   return (
     <>
@@ -147,8 +155,8 @@ export default async function ServicesHubPage({
             </p>
           </div>
         </Reveal>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {(["meetups", "incubator", "investors", "tickets"] as const).map(
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
+          {entryPoints.map(
             (key, i) => {
               const href = t(`services.germanyBand.items.${key}.href`);
               const external = href.startsWith("http");

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createReadClient } from "@dbc/supabase/server";
 import { LOCALES } from "@dbc/types";
-import { hasPublishedNews } from "@/lib/news";
+import { getLiveSections } from "@/lib/live-sections";
 import { SITE_URL } from "@/lib/site-url";
 
 export const revalidate = 3600;
@@ -17,10 +17,8 @@ const PAGES = [
   "/services/elearning",
   "/about",
   "/team",
-  "/events",
   "/partners",
   "/press",
-  "/careers",
   "/faq",
   "/contact",
   "/newsletter",
@@ -45,8 +43,8 @@ function entries(path: string, changed?: string | null): MetadataRoute.Sitemap {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const db = createReadClient();
-  const [showNews, posts, categories, authors, team, jobs] = await Promise.all([
-    hasPublishedNews(),
+  const [live, posts, categories, authors, team, jobs] = await Promise.all([
+    getLiveSections(),
     db.from("news_posts").select("slug, updated_at").eq("is_published", true).eq("robots_noindex", false),
     db.from("news_categories").select("slug"),
     db.from("authors").select("slug").eq("is_public", true),
@@ -56,8 +54,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...PAGES.flatMap((path) => entries(path)),
+    ...(live.events ? entries("/events") : []),
+    ...(live.jobs ? entries("/careers") : []),
     ...(posts.data ?? []).flatMap((post) => entries(`/news/${post.slug}`, post.updated_at)),
-    ...(showNews
+    ...(live.news
       ? [
           ...entries("/news"),
           ...(categories.data ?? []).flatMap(({ slug }) => entries(`/news/category/${slug}`)),

@@ -155,15 +155,17 @@ export default async function EventsPage({
         </div>
       )}
 
-      <div className="mt-16 flex justify-center">
-        <a
-          href={ticketsUrl}
-          className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold hover:bg-muted"
-        >
-          {t("nav.tickets")}
-          <span aria-hidden>&rarr;</span>
-        </a>
-      </div>
+      {events.length > 0 && (
+        <div className="mt-16 flex justify-center">
+          <a
+            href={ticketsUrl}
+            className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold hover:bg-muted"
+          >
+            {t("nav.tickets")}
+            <span aria-hidden>&rarr;</span>
+          </a>
+        </div>
+      )}
     </div>
   );
 }
