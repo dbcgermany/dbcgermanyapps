@@ -88,10 +88,6 @@ export default async function PressPage({
       label: { en: "Startups accompanied", de: "Begleitete Startups", fr: "Startups accompagnées" }[l],
       value: "213",
     },
-    {
-      label: { en: "Satisfied clients", de: "Zufriedene Kunden", fr: "Clients satisfaits" }[l],
-      value: "275",
-    },
   ];
 
   return (

@@ -153,11 +153,10 @@ export default async function HomePage({
       <section className="border-b border-border">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <Reveal>
-          <dl className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {[
               { label: t("stats.countries"), value: t("stats.countriesValue") },
               { label: t("stats.founders"), value: t("stats.foundersValue") },
-              { label: t("stats.capital"), value: t("stats.capitalValue") },
               { label: t("stats.years"), value: t("stats.yearsValue") },
             ].map((item) => (
               <div key={item.label}>
