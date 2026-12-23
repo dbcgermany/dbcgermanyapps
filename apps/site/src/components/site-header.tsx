@@ -7,7 +7,13 @@ import { useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
 import { BRAND, LocaleSwitch, ThemeToggle } from "@dbc/ui";
 
-export function SiteHeader({ locale }: { locale: string }) {
+export function SiteHeader({
+  locale,
+  showNews,
+}: {
+  locale: string;
+  showNews: boolean;
+}) {
   const t = useTranslations("site.nav");
   const tTheme = useTranslations("site.theme");
   const [open, setOpen] = useState(false);
@@ -24,7 +30,7 @@ export function SiteHeader({ locale }: { locale: string }) {
   const primary: Array<{ href: string; label: string }> = [
     { href: `/${locale}/services`, label: t("services") },
     { href: `/${locale}/events`, label: t("events") },
-    { href: `/${locale}/news`, label: t("news") },
+    ...(showNews ? [{ href: `/${locale}/news`, label: t("news") }] : []),
     { href: `/${locale}/about`, label: t("about") },
     { href: `/${locale}/team`, label: t("team") },
     { href: `/${locale}/contact`, label: t("contact") },

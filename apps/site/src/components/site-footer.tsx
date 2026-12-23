@@ -10,7 +10,13 @@ import {
 import { NewsletterFooterSignup } from "./newsletter-footer-signup";
 import { BRAND, CookieSettingsButton } from "@dbc/ui";
 
-export async function SiteFooter({ locale }: { locale: string }) {
+export async function SiteFooter({
+  locale,
+  showNews,
+}: {
+  locale: string;
+  showNews: boolean;
+}) {
   const t = await getTranslations({ locale, namespace: "site.footer" });
   const tNav = await getTranslations({ locale, namespace: "site.nav" });
   const tAff = await getTranslations({ locale, namespace: "site.affiliation" });
@@ -236,14 +242,16 @@ export async function SiteFooter({ locale }: { locale: string }) {
                   {tNav("team")}
                 </Link>
               </li>
-              <li>
-                <Link
-                  href={`/${locale}/news`}
-                  className="text-foreground hover:text-primary"
-                >
-                  {tNav("news")}
-                </Link>
-              </li>
+              {showNews && (
+                <li>
+                  <Link
+                    href={`/${locale}/news`}
+                    className="text-foreground hover:text-primary"
+                  >
+                    {tNav("news")}
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link
                   href={`/${locale}/press`}

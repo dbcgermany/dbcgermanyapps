@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createReadClient } from "@dbc/supabase/server";
 import { LOCALES } from "@dbc/types";
+import { hasPublishedNews } from "@/lib/news";
 import { SITE_URL } from "@/lib/site-url";
 
 export const revalidate = 3600;
@@ -17,7 +18,6 @@ const PAGES = [
   "/about",
   "/team",
   "/events",
-  "/news",
   "/partners",
   "/press",
   "/careers",
@@ -45,7 +45,8 @@ function entries(path: string, changed?: string | null): MetadataRoute.Sitemap {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const db = createReadClient();
-  const [posts, categories, authors, team, jobs] = await Promise.all([
+  const [showNews, posts, categories, authors, team, jobs] = await Promise.all([
+    hasPublishedNews(),
     db.from("news_posts").select("slug, updated_at").eq("is_published", true).eq("robots_noindex", false),
     db.from("news_categories").select("slug"),
     db.from("authors").select("slug").eq("is_public", true),
@@ -56,8 +57,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...PAGES.flatMap((path) => entries(path)),
     ...(posts.data ?? []).flatMap((post) => entries(`/news/${post.slug}`, post.updated_at)),
-    ...(categories.data ?? []).flatMap(({ slug }) => entries(`/news/category/${slug}`)),
-    ...(authors.data ?? []).flatMap(({ slug }) => entries(`/news/author/${slug}`)),
+    ...(showNews
+      ? [
+          ...entries("/news"),
+          ...(categories.data ?? []).flatMap(({ slug }) => entries(`/news/category/${slug}`)),
+          ...(authors.data ?? []).flatMap(({ slug }) => entries(`/news/author/${slug}`)),
+        ]
+      : []),
     ...(team.data ?? []).flatMap(({ slug }) => entries(`/team/${slug}`)),
     ...(jobs.data ?? []).flatMap(({ id }) => entries(`/careers/${id}`)),
   ];
