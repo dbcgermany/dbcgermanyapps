@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "DBC Germany Tickets",
     short_name: "DBC Tickets",
     description:
-      "Buy tickets for Richesses d'Afrique conferences and masterclasses by DBC Germany.",
+      "Buy tickets for conferences and masterclasses by DBC Germany.",
     start_url: "/",
     display: "standalone",
     background_color: BRAND_HEX.paper,

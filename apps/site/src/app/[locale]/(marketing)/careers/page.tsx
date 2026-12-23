@@ -1,5 +1,6 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { Metadata } from "next";
-import { createServerClient } from "@dbc/supabase/server";
+import { createReadClient } from "@dbc/supabase/server";
 import {
   Card,
   Container,
@@ -54,7 +55,7 @@ export default async function CareersPage({
     | "de"
     | "fr";
 
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data: jobs } = await supabase
     .from("job_offers")
     .select(
@@ -73,9 +74,9 @@ export default async function CareersPage({
       fr: "Rejoindre DBC Germany.",
     }[l],
     intro: {
-      en: "We\u2019re a lean team in D\u00fcsseldorf. Hands-on operators welcome. Strong preference for candidates with African roots or Francophone fluency.",
-      de: "Wir sind ein schlankes Team in D\u00fcsseldorf. Praktische Macher willkommen \u2014 bevorzugt mit afrikanischen Wurzeln oder franz\u00f6sischen Sprachkenntnissen.",
-      fr: "\u00c9quipe resserr\u00e9e \u00e0 D\u00fcsseldorf. Profils op\u00e9rationnels bienvenus \u2014 une pr\u00e9f\u00e9rence pour les candidats aux racines africaines ou francophones.",
+      en: "We are a small team in Düsseldorf. French and experience of working with African countries are an advantage.",
+      de: "Wir sind ein kleines Team in Düsseldorf. Französisch und Erfahrung in der Arbeit mit afrikanischen Ländern sind von Vorteil.",
+      fr: "Nous sommes une petite équipe à Düsseldorf. Le français et une expérience de travail avec des pays africains sont un atout.",
     }[l],
     apply: { en: "Apply", de: "Bewerben", fr: "Postuler" }[l],
     speculativeTitle: {
@@ -104,7 +105,7 @@ export default async function CareersPage({
       ? itemListJsonLd(
           offers.map((job) => ({
             name: (job[titleKey] as string) || job.title_en,
-            url: `https://dbc-germany.com/${locale}/careers/${job.id}`,
+            url: `${SITE_URL}/${locale}/careers/${job.id}`,
           }))
         )
       : null;

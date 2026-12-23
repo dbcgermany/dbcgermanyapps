@@ -20,37 +20,31 @@ const SERVICES = [
   {
     key: "incubation",
     photo: DBC.photo.incubation,
-    icon: DBC.serviceIcon.incubation,
     href: (l: string) => `/${l}/services/incubation`,
   },
   {
     key: "courses",
     photo: DBC.photo.courses,
-    icon: DBC.serviceIcon.courses,
     href: (l: string) => `/${l}/services/courses`,
   },
   {
     key: "investments",
     photo: DBC.photo.investments,
-    icon: DBC.serviceIcon.investments,
     href: (l: string) => `/${l}/services/investments`,
   },
   {
     key: "mentorship",
     photo: DBC.photo.mentorship,
-    icon: DBC.serviceIcon.mentorship,
     href: (l: string) => `/${l}/services/mentorship`,
   },
   {
     key: "events",
     photo: DBC.photo.events,
-    icon: DBC.serviceIcon.events,
     href: (l: string) => `/${l}/events`,
   },
   {
     key: "elearning",
-    photo: DBC.photo.cohort,
-    icon: DBC.serviceIcon.elearning,
+    photo: DBC.photo.elearning,
     href: (l: string) => `/${l}/services/elearning`,
   },
 ] as const;
@@ -68,7 +62,7 @@ export default async function ServicesHubPage({
       <section className="relative overflow-hidden border-b border-border">
         <Image
           src={DBC.hero.services}
-          alt="DBC Germany services overview"
+          alt=""
           fill
           priority
           sizes="100vw"
@@ -114,7 +108,7 @@ export default async function ServicesHubPage({
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
-                <ServiceIconBadge src={s.icon} size="lg" />
+                <ServiceIconBadge service={s.key} size="lg" />
               </div>
               <div className="flex flex-1 flex-col p-10">
                 <h2 className="font-heading text-2xl font-bold">
@@ -154,7 +148,7 @@ export default async function ServicesHubPage({
           </div>
         </Reveal>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {(["meetups", "incubator", "fund", "tickets"] as const).map(
+          {(["meetups", "incubator", "investors", "tickets"] as const).map(
             (key, i) => {
               const href = t(`services.germanyBand.items.${key}.href`);
               const external = href.startsWith("http");

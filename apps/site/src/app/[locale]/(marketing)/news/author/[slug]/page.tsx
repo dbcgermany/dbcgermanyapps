@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -13,11 +14,12 @@ import {
   authorField,
 } from "@/lib/news";
 
-// Per-item ISR pattern: revalidate + NO generateStaticParams. Author/post
-// writes ping this literal path.
 export const revalidate = 60;
 
-const BASE = "https://dbc-germany.com";
+// Built on the first visit, then kept for the time above.
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({
   params,
@@ -34,11 +36,11 @@ export async function generateMetadata({
     title: `${author.display_name}${role ? ` — ${role}` : ""}`,
     description: description ?? undefined,
     alternates: {
-      canonical: `${BASE}/${locale}/news/author/${slug}`,
+      canonical: `${SITE_URL}/${locale}/news/author/${slug}`,
       languages: {
-        en: `${BASE}/en/news/author/${slug}`,
-        de: `${BASE}/de/news/author/${slug}`,
-        fr: `${BASE}/fr/news/author/${slug}`,
+        en: `${SITE_URL}/en/news/author/${slug}`,
+        de: `${SITE_URL}/de/news/author/${slug}`,
+        fr: `${SITE_URL}/fr/news/author/${slug}`,
       },
     },
   };
@@ -72,14 +74,14 @@ export default async function NewsAuthorPage({
     jobTitle: role ?? undefined,
     description: bio ?? undefined,
     image: author.photo_url ?? undefined,
-    url: `${BASE}/${locale}/news/author/${slug}`,
-    worksFor: { "@id": "https://dbc-germany.com/#organization" },
+    url: `${SITE_URL}/${locale}/news/author/${slug}`,
+    worksFor: { "@id": `${SITE_URL}/#organization` },
     sameAs: sameAs.length > 0 ? sameAs : undefined,
   };
   const listSchema =
     cards.length > 0
       ? itemListJsonLd(
-          cards.map((c) => ({ name: c.title, url: `${BASE}/${locale}/news/${c.slug}` }))
+          cards.map((c) => ({ name: c.title, url: `${SITE_URL}/${locale}/news/${c.slug}` }))
         )
       : null;
 

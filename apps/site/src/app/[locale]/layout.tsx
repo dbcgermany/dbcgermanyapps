@@ -1,71 +1,92 @@
-import type { Metadata } from "next";
-import type { Locale } from "@dbc/types";
-import { LOCALES } from "@dbc/types";
-import { loadMessages } from "@dbc/i18n";
-import { NextIntlClientProvider } from "next-intl";
+import type { Metadata, Viewport } from "next";
+import { Montserrat, Ubuntu, DM_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
-import { createServerClient } from "@dbc/supabase/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { loadMessages } from "@dbc/i18n";
+import { createReadClient } from "@dbc/supabase/server";
+import { LOCALES, type Locale } from "@dbc/types";
+import { ThemeProvider, CookieConsent, BRAND_HEX } from "@dbc/ui";
+import { Ga4WithConsent } from "@/components/ga4-with-consent";
+import { MaintenanceNotice } from "@/components/maintenance-notice";
+import { clientMessages } from "@/lib/client-messages";
 import { getCompanyInfo } from "@/lib/company-info";
+import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/json-ld";
+import { SITE_URL } from "@/lib/site-url";
+import "../globals.css";
 
-const BASE = "https://dbc-germany.com";
-
-export const revalidate = 30;
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const ubuntu = Ubuntu({
+  variable: "--font-ubuntu",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "700"],
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+/** What every page shares. Title, description and addresses belong to each page, see lib/seo.ts. */
+export async function generateMetadata(): Promise<Metadata> {
   const company = await getCompanyInfo();
-  const seoKey = `seo_title_${locale}` as
-    | "seo_title_en"
-    | "seo_title_de"
-    | "seo_title_fr";
-  const descKey = `seo_description_${locale}` as
-    | "seo_description_en"
-    | "seo_description_de"
-    | "seo_description_fr";
-
-  const taglineKey = `brand_tagline_${locale}` as
-    | "brand_tagline_en"
-    | "brand_tagline_de"
-    | "brand_tagline_fr";
   const brandName = company?.brand_name ?? "DBC Germany";
-  const computedTitle =
-    (company?.[seoKey] as string | null) ??
-    (company?.[taglineKey]
-      ? `${brandName} \u2014 ${company[taglineKey]}`
-      : brandName);
-
   return {
-    // Plain string — NOT a { default, template } object. Page-level
-    // generateMetadata() helpers (buildPageMetadata / seoFromI18n) emit
-    // fully-formed titles with the brand already baked in, so a template
-    // would double it to "… — DBC Germany — DBC Germany".
-    title: computedTitle,
-    description: (company?.[descKey] as string | null) ?? undefined,
-    alternates: {
-      canonical: `${BASE}/${locale}`,
-      languages: {
-        en: `${BASE}/en`,
-        de: `${BASE}/de`,
-        fr: `${BASE}/fr`,
-        "x-default": `${BASE}/en`,
-      },
+    metadataBase: new URL(SITE_URL),
+    title: brandName,
+    appleWebApp: { capable: true, title: brandName, statusBarStyle: "default" },
+    icons: {
+      icon: [
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/icon.png", sizes: "32x32", type: "image/png" },
+      ],
+      apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
+      shortcut: "/favicon.ico",
     },
-    openGraph: {
-      images: company?.og_default_image_url
-        ? [{ url: company.og_default_image_url }]
+    verification: {
+      google: company?.google_site_verification ?? undefined,
+      other: company?.bing_site_verification
+        ? { "msvalidate.01": company.bing_site_verification }
         : undefined,
     },
   };
 }
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: BRAND_HEX.paper },
+    { media: "(prefers-color-scheme: dark)", color: BRAND_HEX.paperDark },
+  ],
+};
+
+async function getMaintenance() {
+  const { data } = await createReadClient()
+    .from("site_settings")
+    .select(
+      "maintenance_mode, maintenance_message_en, maintenance_message_de, maintenance_message_fr"
+    )
+    .eq("id", 1)
+    .maybeSingle();
+  return data?.maintenance_mode ? data : null;
+}
+
+// Header and footer live in the route groups: `(marketing)` has the full
+// ones, `(funnels)` has short ones for pages that ads link to.
 export default async function LocaleLayout({
   children,
   params,
@@ -73,64 +94,55 @@ export default async function LocaleLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const { locale: given } = await params;
+  if (!LOCALES.includes(given as Locale)) notFound();
+  const locale = given as Locale;
+  setRequestLocale(locale);
 
-  if (!LOCALES.includes(locale as Locale)) {
-    notFound();
-  }
+  const [messages, company, maintenance, t] = await Promise.all([
+    loadMessages(locale),
+    getCompanyInfo(),
+    getMaintenance(),
+    getTranslations({ locale, namespace: "site.cookies" }),
+  ]);
+  const organization = organizationJsonLd(company);
 
-  const messages = await loadMessages(locale);
-
-  // Maintenance mode gate — query site_settings and, if on, render the
-  // translated maintenance screen in place of children.
-  const supabase = await createServerClient();
-  const { data: settings } = await supabase
-    .from("site_settings")
-    .select(
-      "maintenance_mode, maintenance_message_en, maintenance_message_de, maintenance_message_fr"
-    )
-    .eq("id", 1)
-    .maybeSingle();
-
-  if (settings?.maintenance_mode) {
-    const key =
-      `maintenance_message_${locale}` as
-        | "maintenance_message_en"
-        | "maintenance_message_de"
-        | "maintenance_message_fr";
-    const message =
-      (settings[key] as string | undefined) ??
-      settings.maintenance_message_en;
-    return (
-      <NextIntlClientProvider locale={locale} messages={messages}>
-        <main className="flex min-h-screen items-center justify-center bg-background px-6 py-24 text-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-              {locale === "de"
-                ? "Wartungsarbeiten"
-                : locale === "fr"
-                  ? "Maintenance en cours"
-                  : "Maintenance in progress"}
-            </p>
-            <h1 className="mt-4 font-heading text-3xl font-bold sm:text-4xl">
-              DBC Germany
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-              {message}
-            </p>
-          </div>
-        </main>
-      </NextIntlClientProvider>
-    );
-  }
-
-  // NOTE: site chrome (header + footer) lives in the child route groups,
-  // not here. `(marketing)/layout.tsx` renders the full nav + footer for
-  // the bulk of the site; `(funnels)/layout.tsx` renders a stripped-down
-  // topbar + legal footer for ad-landing pages.
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
-      {children}
-    </NextIntlClientProvider>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={`${montserrat.variable} ${ubuntu.variable} ${dmSans.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-background text-foreground font-body">
+        {organization && <JsonLd data={organization} />}
+        <JsonLd data={websiteJsonLd()} />
+        <ThemeProvider defaultTheme="system">
+          <NextIntlClientProvider locale={locale} messages={clientMessages(messages)}>
+            {maintenance ? (
+              <MaintenanceNotice
+                locale={locale}
+                message={
+                  maintenance[`maintenance_message_${locale}`] ??
+                  maintenance.maintenance_message_en
+                }
+              />
+            ) : (
+              children
+            )}
+          </NextIntlClientProvider>
+          <CookieConsent
+            translations={{
+              title: t("title"),
+              description: t("description"),
+              accept: t("accept"),
+              reject: t("reject"),
+            }}
+          />
+        </ThemeProvider>
+        <Analytics />
+        <SpeedInsights />
+        <Ga4WithConsent gaId={process.env.NEXT_PUBLIC_GA4_ID} />
+      </body>
+    </html>
   );
 }

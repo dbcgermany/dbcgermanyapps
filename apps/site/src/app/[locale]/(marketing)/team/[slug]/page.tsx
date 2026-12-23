@@ -1,13 +1,19 @@
+import { SITE_URL } from "@/lib/site-url";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Card, Container, Eyebrow, Heading, Reveal, Section } from "@dbc/ui";
-import { createServerClient } from "@dbc/supabase/server";
+import { createReadClient } from "@dbc/supabase/server";
 import { buildPageMetadata } from "@/lib/seo";
 import { JsonLd, personJsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 
 export const revalidate = 60;
+
+// Built on the first visit, then kept for the time above.
+export function generateStaticParams() {
+  return [];
+}
 
 type PublicMember = {
   id: string;
@@ -26,7 +32,7 @@ type PublicMember = {
 };
 
 async function getMember(slug: string): Promise<PublicMember | null> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data } = await supabase
     .from("team_members")
     .select(
@@ -117,12 +123,12 @@ export default async function TeamMemberPage({
     locale: l,
   });
   const breadcrumb = breadcrumbJsonLd([
-    { name: "DBC Germany", url: `https://dbc-germany.com/${locale}` },
+    { name: "DBC Germany", url: `${SITE_URL}/${locale}` },
     {
       name: l === "de" ? "Team" : l === "fr" ? "Équipe" : "Team",
-      url: `https://dbc-germany.com/${locale}/team`,
+      url: `${SITE_URL}/${locale}/team`,
     },
-    { name: m.name, url: `https://dbc-germany.com/${locale}/team/${m.slug}` },
+    { name: m.name, url: `${SITE_URL}/${locale}/team/${m.slug}` },
   ]);
 
   return (

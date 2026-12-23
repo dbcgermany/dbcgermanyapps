@@ -126,14 +126,14 @@ export default async function PartnersPage({
       fr: "Partenaires & sponsoring",
     }[l],
     title: {
-      en: "Back Richesses d'Afrique Essen 2026.",
-      de: "Unterstützen Sie Richesses d'Afrique Essen 2026.",
-      fr: "Soutenez Richesses d'Afrique Essen 2026.",
+      en: "Sponsor a DBC Germany event.",
+      de: "Sponsern Sie eine Veranstaltung von DBC Germany.",
+      fr: "Sponsorisez un événement de DBC Germany.",
     }[l],
     intro: {
-      en: "Reach 950+ founders, investors and executives with African focus on September 5, 2026 in Essen. All packages are customisable; the tiers below are starting points.",
-      de: "Erreichen Sie am 5. September 2026 in Essen 950+ Gründer, Investoren und Führungskräfte mit Afrika-Fokus. Alle Pakete sind anpassbar, die unten gezeigten Stufen sind Startpunkte.",
-      fr: "Touchez 950+ fondateurs, investisseurs et cadres à focus africain le 5 septembre 2026 à Essen. Tous les packages sont personnalisables ; les paliers ci-dessous sont indicatifs.",
+      en: "Our events bring together founders, investors and executives who work with Africa. The next date is not set yet. You can adapt every package below.",
+      de: "Unsere Veranstaltungen bringen Gründer, Investoren und Führungskräfte zusammen, die mit Afrika arbeiten. Der nächste Termin steht noch nicht fest. Alle Pakete unten lassen sich anpassen.",
+      fr: "Nos événements réunissent des fondateurs, des investisseurs et des cadres qui travaillent avec l'Afrique. La prochaine date n'est pas encore fixée. Toutes les formules ci-dessous sont adaptables.",
     }[l],
     cta: {
       en: "Request the sponsor deck",
@@ -186,7 +186,7 @@ export default async function PartnersPage({
         <div className="mt-14 flex flex-wrap gap-3">
           <LinkButton
             href={`mailto:jay@dbc-germany.com?subject=${encodeURIComponent(
-              "Richesses d'Afrique 2026 sponsorship"
+              "DBC Germany event sponsorship"
             )}`}
           >
             {copy.cta}

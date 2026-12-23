@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { createServerClient } from "@dbc/supabase/server";
+import { createReadClient } from "@dbc/supabase/server";
 import {
   Card,
   Container,
@@ -15,6 +15,11 @@ import { getCompanyInfo } from "@/lib/company-info";
 import { JobApplicationForm } from "./form";
 
 export const revalidate = 60;
+
+// Built on the first visit, then kept for the time above.
+export function generateStaticParams() {
+  return [];
+}
 
 type JobOffer = {
   id: string;
@@ -45,7 +50,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; id: string }>;
 }): Promise<Metadata> {
   const { locale, id } = await params;
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data: job } = await supabase
     .from("job_offers")
     .select(
@@ -89,7 +94,7 @@ export default async function JobDetailPage({
     | "de"
     | "fr";
 
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data: job } = await supabase
     .from("job_offers")
     .select(

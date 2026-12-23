@@ -1,10 +1,11 @@
+import { SITE_URL } from "@/lib/site-url";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Reveal } from "@dbc/ui";
-import { createServerClient } from "@dbc/supabase/server";
+import { createReadClient } from "@dbc/supabase/server";
 import { getCompanyInfo } from "@/lib/company-info";
 import { JsonLd, articleJsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import { DBC } from "@/lib/dbc-assets";
@@ -21,8 +22,13 @@ import {
 
 export const revalidate = 60;
 
+// Built on the first visit, then kept for the time above.
+export function generateStaticParams() {
+  return [];
+}
+
 async function getPost(slug: string) {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data } = await supabase
     .from("news_posts")
     .select(
@@ -36,7 +42,7 @@ async function getPost(slug: string) {
 
 // A renamed slug → the article's current published slug (for 301s).
 async function resolveSlugRedirect(slug: string): Promise<string | null> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data } = await supabase
     .from("news_slug_history")
     .select("news_posts(slug, is_published)")
@@ -78,9 +84,8 @@ export async function generateMetadata({
   const ogTitle = f("og_title") ?? title;
   const ogDescription = f("og_description") ?? description;
   const image = (post.og_image_url as string | null) ?? post.cover_image_url;
-  const BASE = "https://dbc-germany.com";
   const canonical =
-    (post.canonical_url as string | null) || `${BASE}/${locale}/news/${slug}`;
+    (post.canonical_url as string | null) || `${SITE_URL}/${locale}/news/${slug}`;
   return {
     title,
     description: description || undefined,
@@ -99,9 +104,9 @@ export async function generateMetadata({
     alternates: {
       canonical,
       languages: {
-        en: `${BASE}/en/news/${slug}`,
-        de: `${BASE}/de/news/${slug}`,
-        fr: `${BASE}/fr/news/${slug}`,
+        en: `${SITE_URL}/en/news/${slug}`,
+        de: `${SITE_URL}/de/news/${slug}`,
+        fr: `${SITE_URL}/fr/news/${slug}`,
       },
     },
   };
@@ -133,7 +138,7 @@ export default async function NewsArticlePage({
   // Bodies are rich HTML (headings, links, lists), sanitized at write time
   // by the admin save action (see @dbc/legal sanitizeRichHtml) so this public
   // ISR render path stays free of the jsdom-backed sanitizer at runtime.
-  const cover = post.cover_image_url ?? DBC.hero.home;
+  const cover = post.cover_image_url ?? DBC.photo.newsFallback;
   const company = await getCompanyInfo();
   const excerptKey = `excerpt_${l}` as "excerpt_en" | "excerpt_de" | "excerpt_fr";
   const excerpt = (post[excerptKey] as string | null) ?? body.slice(0, 200);
@@ -162,7 +167,7 @@ export default async function NewsArticlePage({
     author_name: post.author_name,
     authors: bylineAuthors.map((a) => ({
       name: a.display_name,
-      url: `https://dbc-germany.com/${locale}/news/author/${a.slug}`,
+      url: `${SITE_URL}/${locale}/news/author/${a.slug}`,
     })),
     cover_image_url: post.cover_image_url,
     publisher: company?.legal_name ?? "DBC Germany",
@@ -170,12 +175,12 @@ export default async function NewsArticlePage({
     schemaType: (post.schema_type as string | null) ?? "NewsArticle",
   });
   const breadcrumb = breadcrumbJsonLd([
-    { name: "DBC Germany", url: `https://dbc-germany.com/${locale}` },
+    { name: "DBC Germany", url: `${SITE_URL}/${locale}` },
     {
       name: l === "de" ? "News" : l === "fr" ? "Actualités" : "News",
-      url: `https://dbc-germany.com/${locale}/news`,
+      url: `${SITE_URL}/${locale}/news`,
     },
-    { name: title, url: `https://dbc-germany.com/${locale}/news/${slug}` },
+    { name: title, url: `${SITE_URL}/${locale}/news/${slug}` },
   ]);
 
   return (
@@ -257,7 +262,7 @@ export default async function NewsArticlePage({
       </Reveal>
 
       <ShareButtons
-        url={`https://dbc-germany.com/${locale}/news/${slug}`}
+        url={`${SITE_URL}/${locale}/news/${slug}`}
         title={title}
       />
 

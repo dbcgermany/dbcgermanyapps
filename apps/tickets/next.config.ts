@@ -17,11 +17,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "diambilaybusinesscenter.org",
-        pathname: "/images/**",
-      },
-      {
-        protocol: "https",
         hostname: "rcqgsexfuaoiiuqcqeka.supabase.co",
         pathname: "/storage/v1/object/public/**",
       },

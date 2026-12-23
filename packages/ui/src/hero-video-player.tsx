@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Self-hosted hero video with autoplay + loop + muted-by-default (browser
 // autoplay rules) and a single mute/volume affordance — no scrub bar, no
@@ -47,17 +47,44 @@ function VolumeOffIcon({ className }: { className?: string }) {
   );
 }
 
+/** People who asked for less motion or less data keep the still picture. */
+function wantsStillPicture(): boolean {
+  const { connection } = navigator as Navigator & {
+    connection?: { saveData?: boolean };
+  };
+  return (
+    connection?.saveData === true ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 export function HeroVideoPlayer({
   src,
   title,
+  poster,
 }: {
   src: string;
   title: string;
+  /** Shown at once, until the video plays. */
+  poster?: string;
 }) {
+  const [ready, setReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
   const [volume, setVolume] = useState(0.7);
   const [hovering, setHovering] = useState(false);
+
+  // The video waits until the page itself has loaded.
+  useEffect(() => {
+    if (wantsStillPicture()) return;
+    const start = () => setReady(true);
+    if (document.readyState === "complete") {
+      start();
+      return;
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, []);
 
   function toggleMute() {
     const v = videoRef.current;
@@ -92,7 +119,8 @@ export function HeroVideoPlayer({
     <>
       <video
         ref={videoRef}
-        src={src}
+        src={ready ? src : undefined}
+        poster={poster}
         autoPlay
         muted
         loop
@@ -101,7 +129,7 @@ export function HeroVideoPlayer({
         className="h-full w-full object-cover"
         aria-label={title}
       />
-      <div
+      {ready && <div
         className="absolute bottom-3 right-3 z-20 flex items-center gap-2 rounded-full bg-black/45 px-1 py-1 pl-2 backdrop-blur-sm"
         onMouseEnter={() => setHovering(true)}
         onMouseLeave={() => setHovering(false)}
@@ -132,7 +160,7 @@ export function HeroVideoPlayer({
             <VolumeOnIcon className="h-4 w-4" />
           )}
         </button>
-      </div>
+      </div>}
     </>
   );
 }

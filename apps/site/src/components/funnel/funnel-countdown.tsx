@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useHydrated } from "@dbc/ui";
 
-// Ticks once a second toward the event's starts_at. The server renders an
-// initial snapshot based on request time so there's no "00 : 00 : 00" flash
-// before React hydrates; the client takes over from there.
+// Ticks once a second toward the event's starts_at. The page is
+// cached, so the server cannot know the time: it renders dashes, and the
+// browser fills in the numbers.
 const LABELS: Record<"en" | "de" | "fr", [string, string, string, string, string]> = {
   en: ["days", "hours", "minutes", "seconds", "Event has started"],
   de: ["Tage", "Std", "Min", "Sek", "Event läuft"],
@@ -36,6 +37,7 @@ export function FunnelCountdown({
   eyebrow?: string;
 }) {
   const targetMs = new Date(startsAt).getTime();
+  const hydrated = useHydrated();
   const [now, setNow] = useState<number>(() => Date.now());
 
   useEffect(() => {
@@ -47,7 +49,7 @@ export function FunnelCountdown({
   const labels = LABELS[locale];
   const p = parts(left);
 
-  if (left <= 0) {
+  if (hydrated && left <= 0) {
     return (
       <section className="border-y border-border bg-muted/40 py-8 text-center">
         <p className="font-heading text-xl font-semibold">{labels[4]}</p>
@@ -77,7 +79,7 @@ export function FunnelCountdown({
           {cells.map(([value, label], i) => (
             <div key={i} className="flex flex-col items-center">
               <span className="font-heading text-4xl font-bold leading-none sm:text-5xl">
-                {i === 0 ? value : pad(value)}
+                {!hydrated ? "--" : i === 0 ? value : pad(value)}
               </span>
               <span className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground sm:text-xs">
                 {label}

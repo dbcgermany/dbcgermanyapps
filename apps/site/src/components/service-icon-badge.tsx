@@ -1,32 +1,38 @@
-import Image from "next/image";
+import {
+  CalendarDays,
+  GraduationCap,
+  Handshake,
+  MonitorPlay,
+  Sprout,
+  Users,
+} from "lucide-react";
 
-// Always-light badge so the dark-inked SVG service icons stay legible in
-// dark mode too. `bg-background/90` flips to dark in dark mode and hides
-// them — see commit c36b095. Two sizes: "sm" for the homepage strip,
-// "lg" for the /services list.
+const SERVICE_ICONS = {
+  incubation: Sprout,
+  courses: GraduationCap,
+  investments: Handshake,
+  mentorship: Users,
+  events: CalendarDays,
+  elearning: MonitorPlay,
+} as const;
+
+// Always-light badge, so the icon stays legible on photos in dark mode too.
+// Two sizes: "sm" for the homepage strip, "lg" for the /services list.
 export function ServiceIconBadge({
-  src,
+  service,
   size = "sm",
 }: {
-  src: string;
+  service: keyof typeof SERVICE_ICONS;
   size?: "sm" | "lg";
 }) {
+  const Icon = SERVICE_ICONS[service];
   const badge = size === "lg" ? "h-14 w-14" : "h-12 w-12";
-  const icon = size === "lg" ? "h-8 w-8" : "h-7 w-7";
-  const dim = size === "lg" ? 32 : 28;
+  const icon = size === "lg" ? "h-7 w-7" : "h-6 w-6";
   return (
     <div
       className={`absolute bottom-3 left-3 flex ${badge} items-center justify-center rounded-xl border border-white/40 bg-white/95 backdrop-blur`}
     >
-      <Image
-        src={src}
-        alt=""
-        width={dim}
-        height={dim}
-        aria-hidden
-        className={`${icon} object-contain`}
-        referrerPolicy="no-referrer"
-      />
+      <Icon aria-hidden className={`${icon} text-primary`} />
     </div>
   );
 }

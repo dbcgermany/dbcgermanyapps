@@ -27,9 +27,9 @@ export default async function PressPage({
   const copy = {
     eyebrow: { en: "Press", de: "Presse", fr: "Presse" }[l],
     title: {
-      en: "Covering DBC Germany or Richesses d'Afrique 2026?",
-      de: "Berichten Sie über DBC Germany oder Richesses d'Afrique 2026?",
-      fr: "Vous couvrez DBC Germany ou Richesses d'Afrique 2026 ?",
+      en: "Covering DBC Germany?",
+      de: "Berichten Sie über DBC Germany?",
+      fr: "Vous couvrez DBC Germany ?",
     }[l],
     intro: {
       en: "Thank you. Below are verified facts, visuals and contacts for journalists, analysts, and partners.",
@@ -92,14 +92,6 @@ export default async function PressPage({
       label: { en: "Satisfied clients", de: "Zufriedene Kunden", fr: "Clients satisfaits" }[l],
       value: "275",
     },
-    {
-      label: {
-        en: "Flagship 2026 event",
-        de: "Flagship-Event 2026",
-        fr: "Événement phare 2026",
-      }[l],
-      value: "Richesses d'Afrique · 5 September 2026 · Essen, Germany",
-    },
   ];
 
   return (
@@ -139,7 +131,7 @@ export default async function PressPage({
           <p className="mt-3 text-muted-foreground">{copy.logoKitBody}</p>
           <Card className="mt-6 flex items-center gap-6">
             <Image
-              src={DBC.logo}
+              src={DBC.logoDownload}
               alt="DBC"
               width={96}
               height={96}
@@ -148,16 +140,16 @@ export default async function PressPage({
             />
             <div className="flex flex-col gap-2">
               <a
-                href={DBC.logo}
+                href={DBC.logoDownload}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary/80"
               >
                 {l === "de"
-                  ? "Logo (PNG) öffnen"
+                  ? "Logo (SVG) öffnen"
                   : l === "fr"
-                    ? "Ouvrir le logo (PNG)"
-                    : "Open logo (PNG)"}
+                    ? "Ouvrir le logo (SVG)"
+                    : "Open logo (SVG)"}
                 <span aria-hidden>↗</span>
               </a>
               <a

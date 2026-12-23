@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "./utils";
+import { useHydrated } from "./use-hydrated";
 
 const COUNTRIES_ISO2: readonly string[] = [
   "AF","AL","DZ","AS","AD","AO","AI","AG","AR","AM","AW","AU","AT","AZ",
@@ -62,10 +63,17 @@ export const CountrySelect = React.forwardRef<
   { className, locale = "en", placeholder, size = "md", ...props },
   ref
 ) {
-  const options = React.useMemo(() => buildOptions(locale), [locale]);
+  // Server and browser spell some country names differently, so the list is
+  // built in the browser. The key makes a preset value apply to the full list.
+  const hydrated = useHydrated();
+  const options = React.useMemo(
+    () => (hydrated ? buildOptions(locale) : []),
+    [hydrated, locale]
+  );
   const sizeClass = size === "sm" ? "h-9 text-xs" : "h-11 text-sm";
   return (
     <select
+      key={hydrated ? "full" : "empty"}
       ref={ref}
       className={cn(
         "w-full rounded-md border border-input bg-background px-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50",

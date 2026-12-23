@@ -30,14 +30,14 @@ const SECTIONS: Array<{
     qas: [
       {
         q: {
-          en: "When is Richesses d'Afrique 2026 and where?",
-          de: "Wann ist Richesses d'Afrique 2026 und wo?",
-          fr: "Quand et où a lieu Richesses d'Afrique 2026 ?",
+          en: "When is your next event?",
+          de: "Wann ist Ihre nächste Veranstaltung?",
+          fr: "Quand a lieu votre prochain événement ?",
         },
         a: {
-          en: "Saturday, 5 September 2026, in Essen, Germany. Tickets are available at tickets.dbc-germany.com.",
-          de: "Samstag, 5. September 2026, in Essen. Tickets unter tickets.dbc-germany.com.",
-          fr: "Samedi 5 septembre 2026 à Essen (Allemagne). Billets sur tickets.dbc-germany.com.",
+          en: "The next date is not set yet. We will announce it on this website and in our newsletter.",
+          de: "Der nächste Termin steht noch nicht fest. Wir geben ihn auf dieser Website und im Newsletter bekannt.",
+          fr: "La prochaine date n'est pas encore fixée. Nous l'annoncerons sur ce site et dans notre newsletter.",
         },
       },
       {
@@ -80,9 +80,9 @@ const SECTIONS: Array<{
           fr: "À qui s'adresse DBC Germany ?",
         },
         a: {
-          en: "Founders with African roots or African focus, based in Germany, Austria, or Switzerland, and European investors wanting exposure to that ecosystem.",
-          de: "Gründer mit afrikanischen Wurzeln oder Afrika-Fokus, ansässig in Deutschland, Österreich oder der Schweiz — sowie europäische Investoren, die Zugang zu diesem Ökosystem suchen.",
-          fr: "Entrepreneurs aux racines africaines ou à focus africain, basés en Allemagne, Autriche ou Suisse — et investisseurs européens souhaitant s'exposer à cet écosystème.",
+          en: "Founders with African roots or African focus, based in Germany, Austria, or Switzerland. Investors who want to meet these founders can contact us too.",
+          de: "Gründer mit afrikanischen Wurzeln oder Afrika-Fokus, ansässig in Deutschland, Österreich oder der Schweiz. Auch Investoren, die diese Gründer kennenlernen möchten, können sich bei uns melden.",
+          fr: "Entrepreneurs aux racines africaines ou à focus africain, basés en Allemagne, Autriche ou Suisse. Les investisseurs qui souhaitent rencontrer ces fondateurs peuvent aussi nous contacter.",
         },
       },
       {

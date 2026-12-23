@@ -1,4 +1,4 @@
-import { createServerClient } from "@dbc/supabase/server";
+import { createReadClient } from "@dbc/supabase/server";
 import { cache } from "react";
 
 // Site-wide DBC/Richesses authority quotes used on the marketing homepage
@@ -30,7 +30,7 @@ const COLUMNS =
 export const getFeaturedSiteTestimonials = cache(
   async (limit = 6): Promise<SiteTestimonialRow[]> => {
     try {
-      const supabase = await createServerClient();
+      const supabase = createReadClient();
       const { data } = await supabase
         .from("site_testimonials")
         .select(COLUMNS)

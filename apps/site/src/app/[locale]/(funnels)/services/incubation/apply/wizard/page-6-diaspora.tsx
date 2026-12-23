@@ -40,6 +40,7 @@ export function Page6Diaspora({
         </label>
         <CountrySelect
           locale={locale}
+          placeholder={t("countryPlaceholder")}
           value={answers.diaspora_origin_country}
           onChange={(e) => update({ diaspora_origin_country: e.target.value })}
         />

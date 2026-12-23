@@ -1,3 +1,5 @@
+import { buildPageMetadata } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site-url";
 import type { Metadata } from "next";
 import {
   getCompanyInfo,
@@ -10,9 +12,14 @@ import {
 // revalidate window (company-info saves also path-revalidate this route).
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "US Privacy Notice — DBC Germany",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildPageMetadata({ locale, pathSuffix: "/us-privacy-notice", title: "US Privacy Notice" });
+}
 
 export default async function UsPrivacyNoticePage({
   params,
@@ -27,7 +34,7 @@ export default async function UsPrivacyNoticePage({
     <LegalPageShell locale={l} homeHref={`/${locale}`}>
       <UsPrivacyNotice
           company={company}
-          privacyUrl={`https://dbc-germany.com/${locale}/privacy`}
+          privacyUrl={`${SITE_URL}/${locale}/privacy`}
           locale={l}
         />
     </LegalPageShell>

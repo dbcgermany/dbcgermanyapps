@@ -25,13 +25,10 @@ const countries = feature(
 ) as unknown as FeatureCollection;
 
 const projection = geoEqualEarth().fitSize([VIEW_W, VIEW_H], countries);
-const pathBuilder = geoPath(projection);
+// One decimal is a tenth of a pixel, and keeps the page small.
+const pathBuilder = geoPath(projection).digits(1);
 
-const COUNTRY_PATHS: string[] = (countries.features as Array<{
-  geometry: GeoJSON.Geometry;
-}>)
-  .map((feat) => pathBuilder(feat.geometry) ?? "")
-  .filter((d): d is string => d.length > 0);
+const LAND = pathBuilder(countries) ?? "";
 
 const PROJECTED_OFFICES = OFFICES.map(({ name, coordinates }) => {
   const xy = projection(coordinates);
@@ -52,16 +49,7 @@ export function WhereWeOperateMap({ ariaLabel }: { ariaLabel: string }) {
         role="img"
         aria-label={ariaLabel}
       >
-        <g>
-          {COUNTRY_PATHS.map((d, i) => (
-            <path
-              key={i}
-              d={d}
-              fill="var(--color-muted)"
-              stroke="none"
-            />
-          ))}
-        </g>
+        <path d={LAND} fill="var(--color-muted)" stroke="none" />
         {PROJECTED_OFFICES.map(({ name, x, y }) => (
           <g key={name} transform={`translate(${x}, ${y})`}>
             <g className="dbc-map-marker">

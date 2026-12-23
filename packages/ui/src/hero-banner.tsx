@@ -20,7 +20,7 @@ export interface HeroBannerProps {
   title: string;
   videoUrl?: string | null;
   imageUrl?: string | null;
-  /** When videoUrl + imageUrl are both null/empty, this is rendered. */
+  /** Shown when there is no other picture, and until a video plays. */
   fallbackImageUrl?: string;
   overlayImageUrl?: string | null;
   /** Already locale-resolved by the consumer. */
@@ -88,7 +88,11 @@ export function HeroBanner({
   return (
     <div className={className ?? DEFAULT_CONTAINER}>
       {trimmedVideo ? (
-        <HeroVideoPlayer src={trimmedVideo} title={title} />
+        <HeroVideoPlayer
+          src={trimmedVideo}
+          title={title}
+          poster={trimmedImage ?? fallbackImageUrl}
+        />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img

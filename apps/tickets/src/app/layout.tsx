@@ -26,7 +26,7 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "DBC Germany Tickets",
   description:
-    "Get your tickets for Richesses D'Afrique conferences and masterclasses by DBC Germany.",
+    "Get your tickets for conferences and masterclasses by DBC Germany.",
   appleWebApp: {
     capable: true,
     title: "DBC Tickets",

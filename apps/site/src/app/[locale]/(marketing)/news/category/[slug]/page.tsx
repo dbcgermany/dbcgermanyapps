@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -15,11 +16,12 @@ import {
   type SiteLocale,
 } from "@/lib/news";
 
-// Per-item ISR pattern: revalidate window + NO generateStaticParams (rendered
-// on demand). Admin category/post writes ping this literal path.
 export const revalidate = 60;
 
-const BASE = "https://dbc-germany.com";
+// Built on the first visit, then kept for the time above.
+export function generateStaticParams() {
+  return [];
+}
 
 function pick(cat: { [k: string]: unknown }, field: string, l: SiteLocale): string | null {
   return (
@@ -44,11 +46,11 @@ export async function generateMetadata({
     title,
     description,
     alternates: {
-      canonical: `${BASE}/${locale}/news/category/${slug}`,
+      canonical: `${SITE_URL}/${locale}/news/category/${slug}`,
       languages: {
-        en: `${BASE}/en/news/category/${slug}`,
-        de: `${BASE}/de/news/category/${slug}`,
-        fr: `${BASE}/fr/news/category/${slug}`,
+        en: `${SITE_URL}/en/news/category/${slug}`,
+        de: `${SITE_URL}/de/news/category/${slug}`,
+        fr: `${SITE_URL}/fr/news/category/${slug}`,
       },
     },
   };
@@ -78,7 +80,7 @@ export default async function NewsCategoryPage({
       ? itemListJsonLd(
           cards.map((c) => ({
             name: c.title,
-            url: `${BASE}/${locale}/news/${c.slug}`,
+            url: `${SITE_URL}/${locale}/news/${c.slug}`,
           }))
         )
       : null;

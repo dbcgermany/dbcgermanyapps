@@ -3,11 +3,9 @@ import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { Reveal } from "@dbc/ui";
 import type { AboutSections } from "@dbc/types";
-import { createServerClient } from "@dbc/supabase/server";
+import { createReadClient } from "@dbc/supabase/server";
 import { seoFromI18n } from "@/lib/seo";
 import { DBC } from "@/lib/dbc-assets";
-import { JsonLd } from "@/lib/json-ld";
-import { buildOrganizationJsonLd } from "@/lib/organization-jsonld";
 import {
   AboutMission,
   AboutStory,
@@ -36,24 +34,11 @@ export async function generateMetadata({
 type Locale = "en" | "de" | "fr";
 
 type CompanyInfoRow = {
-  brand_name: string | null;
   legal_name: string | null;
   legal_form: string | null;
-  brand_tagline_en: string | null;
-  brand_tagline_de: string | null;
-  brand_tagline_fr: string | null;
-  logo_dark_url: string | null;
-  logo_light_url: string | null;
-  primary_email: string | null;
   office_line1: string | null;
   office_postal_code: string | null;
   office_city: string | null;
-  office_country: string | null;
-  linkedin_url: string | null;
-  instagram_url: string | null;
-  facebook_url: string | null;
-  youtube_url: string | null;
-  twitter_url: string | null;
   about_sections_en: Partial<AboutSections> | null;
   about_sections_de: Partial<AboutSections> | null;
   about_sections_fr: Partial<AboutSections> | null;
@@ -69,11 +54,11 @@ type FeaturedRow = {
 };
 
 async function loadCompanyInfo(): Promise<CompanyInfoRow | null> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data } = await supabase
     .from("company_info")
     .select(
-      "brand_name, legal_name, legal_form, brand_tagline_en, brand_tagline_de, brand_tagline_fr, logo_dark_url, logo_light_url, primary_email, office_line1, office_postal_code, office_city, office_country, linkedin_url, instagram_url, facebook_url, youtube_url, twitter_url, about_sections_en, about_sections_de, about_sections_fr"
+      "legal_name, legal_form, office_line1, office_postal_code, office_city, about_sections_en, about_sections_de, about_sections_fr"
     )
     .eq("id", 1)
     .maybeSingle();
@@ -81,7 +66,7 @@ async function loadCompanyInfo(): Promise<CompanyInfoRow | null> {
 }
 
 async function loadFeaturedTeam(locale: Locale): Promise<TeamMemberCardData[]> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data } = await supabase
     .from("team_members")
     .select("slug, name, role_en, role_de, role_fr, photo_url")
@@ -133,39 +118,6 @@ export default async function AboutPage({
     loadFeaturedTeam(l),
   ]);
   const sections = pickSections(company, l);
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dbc-germany.com";
-  const socials = [
-    company?.linkedin_url,
-    company?.instagram_url,
-    company?.facebook_url,
-    company?.youtube_url,
-    company?.twitter_url,
-  ].filter((s): s is string => !!s && s.length > 0);
-  const tagline =
-    (l === "de"
-      ? company?.brand_tagline_de
-      : l === "fr"
-        ? company?.brand_tagline_fr
-        : company?.brand_tagline_en) ?? company?.brand_tagline_en ?? null;
-  const orgJsonLd = buildOrganizationJsonLd({
-    siteUrl,
-    name: company?.brand_name || "DBC Germany",
-    legalName:
-      [company?.legal_name, company?.legal_form].filter(Boolean).join(" ") ||
-      null,
-    logoUrl: company?.logo_dark_url ?? company?.logo_light_url ?? null,
-    tagline,
-    primaryEmail: company?.primary_email ?? null,
-    officeAddress: {
-      streetAddress: company?.office_line1 ?? null,
-      postalCode: company?.office_postal_code ?? null,
-      addressLocality: company?.office_city ?? null,
-      addressCountry: company?.office_country ?? null,
-    },
-    sameAs: socials,
-  });
-
   const finalCtaFallback = {
     title:
       l === "de"
@@ -184,12 +136,11 @@ export default async function AboutPage({
 
   return (
     <>
-      <JsonLd data={orgJsonLd} />
 
       <section className="relative overflow-hidden border-b border-border">
         <Image
-          src={DBC.photo.team}
-          alt="The DBC Germany team"
+          src={DBC.photo.about}
+          alt=""
           fill
           priority
           sizes="100vw"
@@ -235,38 +186,19 @@ export default async function AboutPage({
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="grid items-start gap-12 md:grid-cols-[2fr_1fr]">
-              <div>
+            <div className="max-w-3xl">
                 <h2 className="font-heading text-2xl font-bold sm:text-3xl">
                   {t("about.founder.heading")}
                 </h2>
+                <p className="mt-2 text-xs uppercase tracking-wider text-muted-foreground">
+                  {t("about.founder.role")}
+                </p>
                 <div className="mt-5 space-y-4 text-base leading-7 text-muted-foreground">
                   <p>{t("about.founder.p1")}</p>
                   <p>{t("about.founder.p2")}</p>
                   <p>{t("about.founder.p3")}</p>
                   <p>{t("about.founder.p4")}</p>
                 </div>
-              </div>
-              <figure className="flex flex-col gap-3 md:sticky md:top-24">
-                <div className="relative aspect-4/5 overflow-hidden rounded-2xl border border-border bg-muted shadow-sm">
-                  <Image
-                    src={DBC.photo.founder}
-                    alt="Dr. Jean-Clément Diambilay"
-                    fill
-                    sizes="(min-width: 768px) 33vw, 80vw"
-                    className="object-cover object-top"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <figcaption className="text-center">
-                  <p className="font-heading text-base font-bold leading-tight">
-                    Dr. Jean-Clément Diambilay
-                  </p>
-                  <p className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">
-                    {t("about.founder.role")}
-                  </p>
-                </figcaption>
-              </figure>
             </div>
           </Reveal>
         </div>
@@ -346,7 +278,7 @@ export default async function AboutPage({
                       ]
                         .filter(Boolean)
                         .join(", ") || "Speditionstraße 15a, 40221 Düsseldorf"}
-                      , {l === "fr" ? "Allemagne" : "Deutschland"}
+                      , {l === "de" ? "Deutschland" : l === "fr" ? "Allemagne" : "Germany"}
                     </span>
                   </li>
                   <li className="flex items-start gap-3">

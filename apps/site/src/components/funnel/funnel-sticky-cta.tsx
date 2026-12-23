@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useHydrated } from "@dbc/ui";
 
 // Bottom-stuck CTA bar that fades in once the hero has scrolled past and
 // fades back out once the pricing section is in view (so it doesn't
@@ -22,6 +23,7 @@ export function FunnelStickyCta({
   locale?: "en" | "de" | "fr";
 }) {
   const t = useTranslations("site.funnel.stickyCta");
+  const hydrated = useHydrated();
   const [visible, setVisible] = useState(false);
   const [days, setDays] = useState(() => daysUntil(eventStartsAt));
 
@@ -57,7 +59,7 @@ export function FunnelStickyCta({
           <span className="text-sm font-semibold truncate">
             {startingPriceLabel}
           </span>
-          {days > 0 ? (
+          {hydrated && days > 0 ? (
             <span className="hidden text-xs text-muted-foreground sm:inline tabular-nums">
               · {days}
               {t("daysLeft")}

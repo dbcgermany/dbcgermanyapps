@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-url";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -26,11 +27,11 @@ const VALID_SERVICES = [
 type ValidService = (typeof VALID_SERVICES)[number];
 
 const SERVICE_PHOTOS: Record<ValidService, string> = {
-  incubation: DBC.photo.incubationSidebar,
-  courses: DBC.photo.coursesSidebar,
+  incubation: DBC.photo.incubation,
+  courses: DBC.photo.courses,
   investments: DBC.photo.investments,
-  mentorship: DBC.photo.mentorshipSidebar,
-  elearning: DBC.photo.cohort,
+  mentorship: DBC.photo.mentorship,
+  elearning: DBC.photo.elearning,
 };
 
 function isValidService(s: string): s is ValidService {
@@ -70,18 +71,18 @@ export default async function ServiceDetailPage({
   const serviceSchema = serviceJsonLd({
     name: t(`services.${service}.title`),
     description: t(`services.${service}.long`),
-    url: `https://dbc-germany.com/${locale}/services/${service}`,
-    image: SERVICE_PHOTOS[service as ValidService],
+    url: `${SITE_URL}/${locale}/services/${service}`,
+    image: `${SITE_URL}${SERVICE_PHOTOS[service as ValidService]}`,
   });
   const breadcrumb = breadcrumbJsonLd([
-    { name: "DBC Germany", url: `https://dbc-germany.com/${locale}` },
+    { name: "DBC Germany", url: `${SITE_URL}/${locale}` },
     {
       name: t("nav.services"),
-      url: `https://dbc-germany.com/${locale}/services`,
+      url: `${SITE_URL}/${locale}/services`,
     },
     {
       name: t(`services.${service}.title`),
-      url: `https://dbc-germany.com/${locale}/services/${service}`,
+      url: `${SITE_URL}/${locale}/services/${service}`,
     },
   ]);
 

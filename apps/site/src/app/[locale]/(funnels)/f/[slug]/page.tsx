@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { createServerClient } from "@dbc/supabase/server";
+import { createReadClient } from "@dbc/supabase/server";
 import type { FunnelContent, FunnelCtaType } from "@dbc/types";
 import { FunnelHero } from "@/components/funnel/funnel-hero";
 import { FunnelBenefits } from "@/components/funnel/funnel-benefits";
@@ -28,6 +28,11 @@ import { buildPageMetadata } from "@/lib/seo";
 // Admin writes also fire an on-demand revalidation ping (see Phase 7) so
 // the visible delay for operators is typically sub-second.
 export const revalidate = 60;
+
+// Built on the first visit, then kept for the time above.
+export function generateStaticParams() {
+  return [];
+}
 
 type PageLocale = "en" | "de" | "fr";
 
@@ -90,7 +95,7 @@ function formatPriceFrom(
 }
 
 async function loadFunnel(slug: string): Promise<FunnelRow | null> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data } = await supabase
     .from("funnels")
     .select(
@@ -106,7 +111,7 @@ async function loadLinkedEvent(
   eventId: string,
   locale: PageLocale
 ): Promise<LinkedEvent | null> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data: event } = await supabase
     .from("events")
     .select("id, slug, starts_at, is_published")

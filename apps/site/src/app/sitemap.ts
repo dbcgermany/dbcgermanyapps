@@ -1,156 +1,64 @@
 import type { MetadataRoute } from "next";
-import { createServerClient } from "@dbc/supabase/server";
+import { createReadClient } from "@dbc/supabase/server";
+import { LOCALES } from "@dbc/types";
+import { SITE_URL } from "@/lib/site-url";
 
-const BASE = "https://dbc-germany.com";
-const LOCALES = ["en", "de", "fr"] as const;
+export const revalidate = 3600;
 
-const STATIC_PAGES: Array<{
-  path: string;
-  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
-  priority: number;
-}> = [
-  { path: "", changeFrequency: "daily", priority: 1.0 },
-  { path: "about", changeFrequency: "monthly", priority: 0.8 },
-  { path: "events", changeFrequency: "daily", priority: 0.9 },
-  { path: "news", changeFrequency: "weekly", priority: 0.8 },
-  { path: "team", changeFrequency: "monthly", priority: 0.6 },
-  { path: "contact", changeFrequency: "monthly", priority: 0.7 },
-  { path: "careers", changeFrequency: "monthly", priority: 0.5 },
-  { path: "press", changeFrequency: "monthly", priority: 0.5 },
-  { path: "partners", changeFrequency: "monthly", priority: 0.5 },
-  { path: "faq", changeFrequency: "monthly", priority: 0.7 },
-  { path: "newsletter", changeFrequency: "monthly", priority: 0.5 },
-  { path: "services/incubation", changeFrequency: "monthly", priority: 0.7 },
-  { path: "services/courses", changeFrequency: "monthly", priority: 0.7 },
-  { path: "services/investments", changeFrequency: "monthly", priority: 0.7 },
-  { path: "services/mentorship", changeFrequency: "monthly", priority: 0.7 },
-  { path: "services/elearning", changeFrequency: "monthly", priority: 0.7 },
-  { path: "terms", changeFrequency: "monthly", priority: 0.3 },
-  { path: "privacy", changeFrequency: "monthly", priority: 0.3 },
-  { path: "cookies", changeFrequency: "monthly", priority: 0.3 },
-  { path: "imprint", changeFrequency: "monthly", priority: 0.3 },
-  { path: "us-privacy-notice", changeFrequency: "monthly", priority: 0.2 },
+// Events are missing on purpose: their pages belong to the ticket shop, which has its own sitemap.
+const PAGES = [
+  "",
+  "/services",
+  "/services/incubation",
+  "/services/courses",
+  "/services/investments",
+  "/services/mentorship",
+  "/services/elearning",
+  "/about",
+  "/team",
+  "/events",
+  "/news",
+  "/partners",
+  "/press",
+  "/careers",
+  "/faq",
+  "/contact",
+  "/newsletter",
+  "/imprint",
+  "/privacy",
+  "/terms",
+  "/cookies",
+  "/us-privacy-notice",
 ];
 
-function staticEntries(): MetadataRoute.Sitemap {
-  return STATIC_PAGES.flatMap(({ path, changeFrequency, priority }) =>
-    LOCALES.map((locale) => ({
-      url: `${BASE}/${locale}${path ? `/${path}` : ""}`,
-      lastModified: new Date(),
-      changeFrequency,
-      priority,
-      alternates: {
-        languages: Object.fromEntries(
-          LOCALES.map((l) => [l, `${BASE}/${l}${path ? `/${path}` : ""}`])
-        ),
-      },
-    }))
+/** One entry per language, each naming the other two. */
+function entries(path: string, changed?: string | null): MetadataRoute.Sitemap {
+  const languages = Object.fromEntries(
+    LOCALES.map((locale) => [locale, `${SITE_URL}/${locale}${path}`])
   );
+  return LOCALES.map((locale) => ({
+    url: languages[locale],
+    lastModified: changed ?? undefined,
+    alternates: { languages },
+  }));
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const entries = staticEntries();
+  const db = createReadClient();
+  const [posts, categories, authors, team, jobs] = await Promise.all([
+    db.from("news_posts").select("slug, updated_at").eq("is_published", true).eq("robots_noindex", false),
+    db.from("news_categories").select("slug"),
+    db.from("authors").select("slug").eq("is_public", true),
+    db.from("team_members").select("slug").eq("visibility", "public"),
+    db.from("job_offers").select("id").eq("is_published", true),
+  ]);
 
-  try {
-    const supabase = await createServerClient();
-
-    const { data: events } = await supabase
-      .from("events")
-      .select("slug, updated_at")
-      .eq("is_published", true);
-
-    if (events) {
-      for (const event of events) {
-        for (const locale of LOCALES) {
-          entries.push({
-            url: `${BASE}/${locale}/events/${event.slug}`,
-            lastModified: new Date(event.updated_at),
-            changeFrequency: "weekly",
-            priority: 0.9,
-            alternates: {
-              languages: Object.fromEntries(
-                LOCALES.map((l) => [
-                  l,
-                  `${BASE}/${l}/events/${event.slug}`,
-                ])
-              ),
-            },
-          });
-        }
-      }
-    }
-
-    const { data: posts } = await supabase
-      .from("news_posts")
-      .select("slug, updated_at")
-      .eq("is_published", true)
-      .eq("robots_noindex", false);
-
-    if (posts) {
-      for (const post of posts) {
-        for (const locale of LOCALES) {
-          entries.push({
-            url: `${BASE}/${locale}/news/${post.slug}`,
-            lastModified: new Date(post.updated_at),
-            changeFrequency: "monthly",
-            priority: 0.7,
-            alternates: {
-              languages: Object.fromEntries(
-                LOCALES.map((l) => [l, `${BASE}/${l}/news/${post.slug}`])
-              ),
-            },
-          });
-        }
-      }
-    }
-
-    const { data: categories } = await supabase
-      .from("news_categories")
-      .select("slug");
-
-    if (categories) {
-      for (const cat of categories) {
-        for (const locale of LOCALES) {
-          entries.push({
-            url: `${BASE}/${locale}/news/category/${cat.slug}`,
-            lastModified: new Date(),
-            changeFrequency: "weekly",
-            priority: 0.6,
-            alternates: {
-              languages: Object.fromEntries(
-                LOCALES.map((l) => [l, `${BASE}/${l}/news/category/${cat.slug}`])
-              ),
-            },
-          });
-        }
-      }
-    }
-
-    const { data: authors } = await supabase
-      .from("authors")
-      .select("slug")
-      .eq("is_public", true);
-
-    if (authors) {
-      for (const author of authors) {
-        for (const locale of LOCALES) {
-          entries.push({
-            url: `${BASE}/${locale}/news/author/${author.slug}`,
-            lastModified: new Date(),
-            changeFrequency: "weekly",
-            priority: 0.5,
-            alternates: {
-              languages: Object.fromEntries(
-                LOCALES.map((l) => [l, `${BASE}/${l}/news/author/${author.slug}`])
-              ),
-            },
-          });
-        }
-      }
-    }
-  } catch {
-    // DB unavailable — static entries only
-  }
-
-  return entries;
+  return [
+    ...PAGES.flatMap((path) => entries(path)),
+    ...(posts.data ?? []).flatMap((post) => entries(`/news/${post.slug}`, post.updated_at)),
+    ...(categories.data ?? []).flatMap(({ slug }) => entries(`/news/category/${slug}`)),
+    ...(authors.data ?? []).flatMap(({ slug }) => entries(`/news/author/${slug}`)),
+    ...(team.data ?? []).flatMap(({ slug }) => entries(`/team/${slug}`)),
+    ...(jobs.data ?? []).flatMap(({ id }) => entries(`/careers/${id}`)),
+  ];
 }

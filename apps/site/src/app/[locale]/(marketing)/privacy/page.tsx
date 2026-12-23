@@ -1,3 +1,5 @@
+import { buildPageMetadata } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site-url";
 import type { Metadata } from "next";
 import {
   getCompanyInfo,
@@ -22,7 +24,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: titles[locale] ?? titles.en };
+  return buildPageMetadata({ locale, pathSuffix: "/privacy", title: titles[locale] ?? titles.en });
 }
 
 export default async function PrivacyPage({
@@ -41,8 +43,8 @@ export default async function PrivacyPage({
       <PrivacyPolicy
           company={company}
           locale={l}
-          siteUrl="https://dbc-germany.com"
-          marketingSiteUrl="https://dbc-germany.com"
+          siteUrl={SITE_URL}
+          marketingSiteUrl={SITE_URL}
           ticketsSiteUrl="https://tickets.dbc-germany.com"
         />
     </LegalPageShell>

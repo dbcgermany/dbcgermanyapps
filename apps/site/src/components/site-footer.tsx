@@ -134,7 +134,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
                     rel="noopener noreferrer"
                     className="text-foreground hover:text-primary"
                   >
-                    diambilaybusinesscenter.org
+                    diambilaybusinesscenter.com
                   </a>
                   <a
                     href={DBC.sisterSites.richesses}

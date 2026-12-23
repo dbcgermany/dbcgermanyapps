@@ -1,4 +1,4 @@
-import { createServerClient } from "@dbc/supabase/server";
+import { createReadClient } from "@dbc/supabase/server";
 import { DBC } from "@/lib/dbc-assets";
 import type { NewsCardData } from "@/components/news-card";
 
@@ -217,7 +217,7 @@ export type NewsCategoryRow = {
 };
 
 export async function fetchNewsCategories(): Promise<NewsCategoryRow[]> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data } = await supabase
     .from("news_categories")
     .select(
@@ -228,7 +228,7 @@ export async function fetchNewsCategories(): Promise<NewsCategoryRow[]> {
 }
 
 export async function fetchPublishedPosts(limit = 30): Promise<RawPost[]> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data } = await supabase
     .from("news_posts")
     .select(POST_SELECT)
@@ -239,7 +239,7 @@ export async function fetchPublishedPosts(limit = 30): Promise<RawPost[]> {
 }
 
 export async function fetchCategoryBySlug(slug: string): Promise<NewsCategoryRow | null> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data } = await supabase
     .from("news_categories")
     .select(
@@ -251,7 +251,7 @@ export async function fetchCategoryBySlug(slug: string): Promise<NewsCategoryRow
 }
 
 export async function fetchPostsByCategoryId(categoryId: string, limit = 60): Promise<RawPost[]> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data: links } = await supabase
     .from("news_category_links")
     .select("post_id")
@@ -277,7 +277,7 @@ export function readingTimeMinutes(html: string): number {
 
 /** More articles: same-category first, then recent — excluding the current post. */
 export async function fetchRelatedPosts(postId: string, limit = 3): Promise<RawPost[]> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data: cats } = await supabase
     .from("news_category_links")
     .select("category_id")
@@ -338,7 +338,7 @@ export function toNewsCard(post: RawPost, locale: SiteLocale): NewsCardData {
     slug: post.slug,
     title: (post[`title_${locale}` as "title_en"] as string) || post.title_en,
     excerpt: (post[`excerpt_${locale}` as "excerpt_en"] as string | null) ?? "",
-    cover: post.cover_image_url ?? DBC.photo.cohort,
+    cover: post.cover_image_url ?? DBC.photo.newsFallback,
     dateLabel: post.published_at
       ? new Date(post.published_at).toLocaleDateString(locale, {
           year: "numeric",
@@ -372,7 +372,7 @@ const AUTHOR_SELECT =
   `id, slug, display_name, type, role_title_en, role_title_de, role_title_fr, bio_en, bio_de, bio_fr, photo_url, linkedin_url, website_url, instagram_url, team_members(name, photo_url, role_en, role_de, role_fr, bio_en, bio_de, bio_fr), speakers(first_name, last_name, photo_url, title_en, title_de, title_fr, bio_en, bio_de, bio_fr), profiles(display_name, first_name, last_name, avatar_url)`;
 
 export async function fetchAuthorBySlug(slug: string): Promise<AuthorRow | null> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data } = await supabase
     .from("authors")
     .select(AUTHOR_SELECT)
@@ -397,7 +397,7 @@ export async function fetchAuthorBySlug(slug: string): Promise<AuthorRow | null>
 }
 
 export async function fetchPostsByAuthorId(authorId: string, limit = 60): Promise<RawPost[]> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data: links } = await supabase
     .from("post_authors")
     .select("post_id")

@@ -2421,7 +2421,7 @@
       "services": "Leistungen",
       "incubation": "Inkubation",
       "courses": "Kurse",
-      "investments": "Investitionen",
+      "investments": "Investorenvorbereitung",
       "mentorship": "Mentoring",
       "events": "Veranstaltungen",
       "elearning": "E-Learning",
@@ -2454,7 +2454,7 @@
       "tag": "Unternehmens-Inkubator und Accelerator · Düsseldorf",
       "title": "Wir bauen die nächste Generation afrikanischer Unternehmer.",
       "subtitle": "DBC Germany ist ein Unternehmens-Inkubator und Accelerator für die afrikanische Diaspora, mit Sitz in Düsseldorf.",
-      "ctaPrimary": "Richesses d'Afrique Germany entdecken",
+      "ctaPrimary": "Leistungen ansehen",
       "ctaSecondary": "Mitglied werden"
     },
     "stats": {
@@ -2465,8 +2465,8 @@
       "foundersValue": "213+",
       "capital": "Zufriedene Kunden",
       "capitalValue": "750+",
-      "years": "Flagship 2026",
-      "yearsValue": "Essen · 5. September"
+      "years": "Inkubationsprogramm",
+      "yearsValue": "6 Monate"
     },
     "services": {
       "eyebrow": "Was wir tun",
@@ -2474,38 +2474,38 @@
       "subtitle": "Sechs aufeinander abgestimmte Säulen, die Gründer von der Idee über das investierbare Unternehmen zur globalen Marke führen.",
       "incubation": {
         "title": "Inkubation",
-        "short": "90-Tage-Programme, die frühe Ideen zu venture-fähigen Unternehmen machen.",
-        "long": "Das 90-Tage-Inkubationscurriculum von DBC — konzipiert in Lubumbashi, umgesetzt aus Düsseldorf. In Deutschland: laufende Bewerbungen, quartalsweise Kohorten, Übergang in die DBC-Investitionspipeline.",
+        "short": "Sechsmonatige Programme, die aus frühen Ideen arbeitende Unternehmen machen.",
+        "long": "Das sechsmonatige Inkubationsprogramm von DBC wurde in Lubumbashi entwickelt und läuft von Düsseldorf aus. Sie können sich jederzeit bewerben. Neue Gruppen starten jedes Quartal. Zum Abschluss bereiten wir Sie auf Investoren vor und stellen Sie ihnen vor.",
         "bullets": [
-          "90-Tage-Gründer-Sprints",
+          "Sechs Monate Begleitung",
           "Produkt-, Rechts- und Go-to-Market-Support",
-          "Demo-Day-Zugang zu DBC-Investoren"
+          "Vorbereitung auf Investoren und Vorstellung"
         ]
       },
       "courses": {
         "title": "Kurse",
-        "short": "On-Demand- und Kohorten-Kurse mit den schärfsten Köpfen des Kontinents.",
+        "short": "Kurse auf Abruf und in Gruppen mit erfahrenen Unternehmern und Fachleuten.",
         "long": "Der gesamte DBC-Katalog — vom ersten Businessplan bis zu CFO-Finanzen — inklusive Formation Excellentia und der Académie Investir en Afrique. Von Praktiker gebaut, die es getan haben, auf Deutsch, Englisch und Französisch.",
         "bullets": [
-          "Live-Kohorten mit Senior-Operatoren",
+          "Live-Gruppen mit erfahrenen Fachleuten",
           "Selbstbestimmte Podia-Masterclasses",
           "Von DBC-Partnern anerkannte Zertifikate"
         ]
       },
       "investments": {
-        "title": "Investitionen",
-        "short": "Pre-Seed- bis Series-A-Kapital für afrikanisch gegründete Unternehmen in EU und Afrika.",
-        "long": "DBCs Pre-Seed- bis Series-A-Kapital für afrikanisch gegründete Unternehmen in EU und Afrika. In Deutschland: der DBC Germany Fund, thesengetriebene Co-Investments mit EU- und AU-Partnern, laufende LP-Anfragen.",
+        "title": "Investorenvorbereitung",
+        "short": "Wir bereiten Gründer auf Investoren vor und stellen sie vor.",
+        "long": "Wir arbeiten mit Ihnen an Businessplan, Zahlen und Pitch, bis sie den Fragen von Investoren standhalten. Danach stellen wir Sie Investoren vor, die zu Ihrem Vorhaben passen. DBC Germany betreibt keinen Fonds und nimmt kein Geld von Anlegern an.",
         "bullets": [
-          "25k–500k € Erstinvestments",
-          "Fokus: Fintech, Handel, Kreativwirtschaft",
-          "Co-Investment mit führenden EU- und AU-Fonds"
+          "Prüfung von Businessplan und Zahlen",
+          "Pitch-Training",
+          "Vorstellung bei Investoren"
         ]
       },
       "mentorship": {
         "title": "Mentoring",
         "short": "1:1-Sessions mit Senior-Leader, die gebaut haben, was Sie bauen.",
-        "long": "DBCs Senior-Operator-Mentoren-Netzwerk — Ex-Fortune-500-Execs, afrikanische Unicorn-Gründer, europäische Venture-Partner. In Deutschland: quartalsweise DBC-Germany-Meetups in Düsseldorf, monatliches 1:1-Matching, langfristige Beziehungen.",
+        "long": "Ihr Mentor kommt aus dem DBC-Netzwerk oder ist einer unserer externen Coaches. In Deutschland kommen Gründer-Meetups in Düsseldorf jedes Quartal und monatliche 1:1-Gespräche dazu.",
         "bullets": [
           "Monatliche 1:1-Sessions",
           "Branchengenau passende Mentoren",
@@ -2545,15 +2545,15 @@
           },
           "incubator": {
             "title": "Bewerbung für den Inkubator",
-            "body": "Bewerben Sie sich für die nächste europäische Kohorte von DBCs 90-Tage-Inkubation.",
+            "body": "Bewerben Sie sich für die nächste Gruppe der sechsmonatigen DBC-Inkubation.",
             "cta": "Bewerben",
             "href": "/services/incubation"
           },
-          "fund": {
-            "title": "DBC Germany Fund",
-            "body": "LP-Gespräche und Portfolio-Partnerschaft für Investoren, die zur DBC-These passen.",
-            "cta": "Gespräch beginnen",
-            "href": "/contact?topic=fund"
+          "investors": {
+            "title": "Investorenvorbereitung",
+            "body": "Wir machen Ihren Plan und Ihre Zahlen bereit für Investoren und stellen Sie vor.",
+            "cta": "Kontakt aufnehmen",
+            "href": "/contact"
           },
           "tickets": {
             "title": "Veranstaltungstickets",
@@ -2570,8 +2570,10 @@
       "title": "Events, die Karrieren verändern.",
       "subtitle": "Live-Momente für Gründer, Investoren und die Diaspora, die Afrikas Wirtschaft prägt.",
       "cta": "Alle Veranstaltungen",
-      "noUpcoming": "Unsere nächste Veranstaltung wird bald angekündigt. Tragen Sie sich unten ein.",
-      "sisterBadge": "Schwester-Event"
+      "noUpcoming": "Der nächste Termin steht noch nicht fest. Wir geben ihn in unserem Newsletter bekannt.",
+      "sisterBadge": "Schwester-Event",
+      "noUpcomingTitle": "Nächste Veranstaltung folgt",
+      "noUpcomingCta": "Newsletter abonnieren"
     },
     "testimonials": {
       "eyebrow": "Stimmen aus dem Netzwerk",
@@ -2583,7 +2585,7 @@
     "about": {
       "eyebrow": "Über DBC",
       "title": "Ein Unternehmens-Inkubator und Accelerator für afrikanische Unternehmer.",
-      "body": "DBC ist der Unternehmens-Inkubator und Accelerator, den Dr. Jean-Clément Diambilay gegründet hat, um afrikanische Unternehmer von der Idee zum investierbaren Unternehmen zu bringen — Inkubation, Kapital, Mentoring und Kurse. DBC Germany ist ein eigenständiges Unternehmen in Düsseldorf und begleitet Gründer, die zwischen Europa und Afrika arbeiten.",
+      "body": "DBC ist der Unternehmens-Inkubator und Accelerator, den Dr. Jean-Clément Diambilay gegründet hat, um afrikanische Unternehmer von der Idee zum investierbaren Unternehmen zu bringen — Inkubation, Investorenvorbereitung, Mentoring und Kurse. DBC Germany ist ein eigenständiges Unternehmen in Düsseldorf und begleitet Gründer, die zwischen Europa und Afrika arbeiten.",
       "conviction": "Unser Anspruch am Diambilay Business Center ist es, ein Ökosystem zu schaffen, das Innovation, Kompetenzentwicklung und nachhaltige Wertschöpfung fördert.",
       "convictionAttribution": "Dr. Jean-Clément Diambilay · Forum Richesses d'Afrique, Paris 2025",
       "founder": {
@@ -2598,12 +2600,12 @@
       "ctaCareers": "Zum Team stoßen",
       "teamPreview": {
         "eyebrow": "Lerne das Team kennen",
-        "title": "Die Operatoren hinter jeder Zeile, die du gelesen hast.",
+        "title": "Die Menschen hinter DBC Germany.",
         "viewAll": "Ganzes Team ansehen →"
       },
       "storyTeaser": {
         "eyebrow": "Unsere Geschichte",
-        "body": "Hinter jedem Gesicht hier oben steht die Firmengeschichte, die sie hergebracht hat — die Mission, die Jahre zwischen Lubumbashi, Düsseldorf und Paris, und die Operatoren, die vor allen anderen daran geglaubt haben.",
+        "body": "Lesen Sie, wie DBC entstanden ist und welcher Weg von Lubumbashi über Paris nach Düsseldorf geführt hat.",
         "cta": "So ist DBC Germany entstanden"
       }
     },
@@ -2617,7 +2619,7 @@
       "topicOptions": {
         "general": "Allgemeine Anfrage",
         "incubation": "Inkubation / Kohorte",
-        "investment": "Investment-Pitch",
+        "investment": "Investorenvorbereitung",
         "mentorship": "Mentoring-Anfrage",
         "partnership": "Partnerschaft / Sponsoring",
         "press": "Presse"
@@ -2656,94 +2658,98 @@
     },
     "cta": {
       "ready": "Bereit, DBC beizutreten?",
-      "readySub": "Ob Sie gründen, investieren oder mentoren — es gibt eine Säule für Sie.",
+      "readySub": "Ob Sie gründen, sponsern oder als Mentor mitwirken möchten: Melden Sie sich.",
       "primary": "Für Inkubation bewerben",
       "secondary": "Kontakt aufnehmen"
     },
     "seo": {
+      "home": {
+        "title": "Business-Inkubator für die afrikanische Diaspora",
+        "description": "DBC Germany in Düsseldorf begleitet Gründer der afrikanischen Diaspora: Inkubation, Kurse, Mentoring, Veranstaltungen und Vorbereitung auf Investoren."
+      },
       "about": {
-        "title": "Über DBC Germany — Gründer, Mission, Standorte",
-        "description": "DBC Germany ist eine afrikanisch verwurzelte Business-Community für die afrikanische Diaspora. HQ in Düsseldorf, operator-geführt, Teil von DBC in Afrika und Frankreich."
+        "title": "Über uns: Gründer, Mission und Standort",
+        "description": "DBC Germany ist ein Inkubator in Düsseldorf für Gründer der afrikanischen Diaspora. Lesen Sie, wer dahintersteht und wie wir arbeiten."
       },
       "services": {
-        "title": "Leistungen — Inkubation, Investment, Kurse, Mentoring",
-        "description": "DBC Germany bietet Inkubation, Investment-Prep, Kurse, Mentoring und Veranstaltungen für afrikanisch verwurzelte Gründer zwischen Europa und Afrika."
+        "title": "Leistungen: Inkubation, Kurse, Mentoring",
+        "description": "Inkubation, Kurse, Mentoring, Veranstaltungen und Vorbereitung auf Investoren für Gründer, die zwischen Europa und Afrika arbeiten."
       },
       "servicesIncubation": {
-        "title": "Inkubation bei DBC Germany — 6-Monats-Programm",
-        "description": "Bewerben Sie sich für das Inkubationsprogramm von DBC Germany: sechs Monate Operator-Mentoring, Kapital-Vorbereitung und Community für afrikanisch verwurzelte Gründer."
+        "title": "Inkubation: Programm über sechs Monate",
+        "description": "Sechs Monate Begleitung für Gründer der afrikanischen Diaspora: Mentoring, Arbeit am Geschäftsplan und Austausch mit anderen Gründern."
       },
       "servicesCourses": {
-        "title": "Kurse bei DBC Germany — scharfe Skills für Gründer",
-        "description": "Kurse von DBC Germany: Finanzen, Operations, Fundraising und Go-to-Market für afrikanisch verwurzelte Unternehmer in Europa."
+        "title": "Kurse für Gründer: Finanzen und Vertrieb",
+        "description": "Kurse von DBC Germany zu Finanzen, Organisation, Kapitalsuche und Markteintritt für Unternehmer der afrikanischen Diaspora in Europa."
       },
       "servicesInvestments": {
-        "title": "Investment-Prep — nächste Runde mit DBC Germany",
-        "description": "Datenraum, Story und Kennzahlen investor-ready machen — mit DBC Germany. Operator-geführtes Coaching, europäisches und afrikanisches Kapital."
+        "title": "Investorenvorbereitung für Gründer",
+        "description": "DBC Germany bereitet Gründer auf Investoren vor: Businessplan, Zahlen, Pitch und Vorstellung bei Investoren."
       },
       "servicesMentorship": {
-        "title": "Mentoring bei DBC Germany — 1:1 mit Senior-Operatoren",
-        "description": "Buchen Sie regelmäßige Sessions mit Senior-Operatoren im DBC-Germany-Netzwerk. Praxisnahes Mentoring für Gründer in Europa und Afrika."
+        "title": "Mentoring für Gründer im Einzelgespräch",
+        "description": "Regelmäßige Einzelgespräche mit erfahrenen Mentoren aus dem DBC-Netzwerk, für Gründer in Europa und Afrika."
       },
       "servicesElearning": {
-        "title": "E-Learning — Richesses d'Afrique Akademie",
-        "description": "Selbstgesteuerte Business-Kurse der Richesses d'Afrique Akademie von DBC Germany. Im eigenen Tempo lernen, direkt anwenden."
+        "title": "E-Learning: Richesses d'Afrique Akademie",
+        "description": "Online-Kurse der Richesses d'Afrique Akademie zu Unternehmensthemen. Sie lernen, wann und wo es Ihnen passt."
       },
       "servicesApply": {
-        "title": "Für die Inkubation bei DBC Germany bewerben",
-        "description": "Bewerbung für das Inkubationsprogramm von DBC Germany einreichen. Wöchentliche Sichtung, Rückmeldung innerhalb von 10 Werktagen."
+        "title": "Für die Inkubation bewerben",
+        "description": "Bewerben Sie sich für das sechsmonatige Inkubationsprogramm von DBC Germany. Sie erhalten innerhalb von 10 Werktagen eine Antwort."
       },
       "events": {
-        "title": "Veranstaltungen von DBC Germany — Richesses d'Afrique 2026, Masterclasses",
-        "description": "Kommende Events von DBC Germany: Richesses d'Afrique Germany 2026 in Essen, Masterclasses und Networking für afrikanisch verwurzelte Gründer und Investoren."
+        "title": "Veranstaltungen: Konferenzen, Masterclasses",
+        "description": "Konferenzen, Masterclasses und Treffen von DBC Germany für Gründer und Investoren, die mit Afrika arbeiten."
       },
       "news": {
-        "title": "News von DBC Germany — Diaspora-Ökonomie, Gründer-Stories",
-        "description": "Das DBC-Germany-Journal: Diaspora-Ökonomie, Gründer-Stories, Policy-Notizen und Programm-Updates für die afrikanisch verwurzelte Business-Community."
+        "title": "News: Gründer, Diaspora und Wirtschaft",
+        "description": "Neuigkeiten von DBC Germany: Berichte über Gründer, die Wirtschaft der afrikanischen Diaspora und unsere Programme."
       },
       "team": {
-        "title": "Das Team von DBC Germany — Leadership & Operatoren",
-        "description": "Die Menschen hinter DBC Germany. Senior-Operatoren in Düsseldorf, die Inkubation, Investment, Kurse, Mentoring und Richesses d'Afrique leiten."
+        "title": "Unser Team in Düsseldorf",
+        "description": "Die Menschen hinter DBC Germany: wer Inkubation, Kurse, Mentoring und Veranstaltungen leitet."
       },
       "teamMemberFallback": {
-        "title": "DBC Germany — Teamprofil",
-        "description": "Lernen Sie ein Mitglied des DBC-Germany-Teams kennen — Senior-Operator für Programme für afrikanisch verwurzelte Gründer in Europa."
+        "title": "Teamprofil",
+        "description": "Ein Mitglied des Teams von DBC Germany in Düsseldorf."
       },
       "careers": {
-        "title": "Karriere bei DBC Germany — Operator-Rollen in Düsseldorf",
-        "description": "Offene Stellen bei DBC Germany. Operator-Arbeit in Düsseldorf: Inkubation, Investment, Operations, Content. Afrikanische Wurzeln bevorzugt."
+        "title": "Karriere: offene Stellen in Düsseldorf",
+        "description": "Offene Stellen bei DBC Germany in Düsseldorf: Inkubation, Veranstaltungen, Organisation und Inhalte. Auch Initiativbewerbungen sind willkommen."
       },
       "jobOfferFallback": {
-        "title": "Offene Stelle bei DBC Germany",
-        "description": "Für eine offene Operator-Rolle bei DBC Germany bewerben. Düsseldorf-basiert, hands-on, zweckgebunden — zwischen Europa und Afrika."
+        "title": "Offene Stelle",
+        "description": "Bewerben Sie sich auf eine offene Stelle bei DBC Germany in Düsseldorf."
       },
       "faq": {
-        "title": "FAQ — DBC Germany, Events, Programme",
-        "description": "Häufige Fragen zu DBC Germany: Tickets, Erstattungen, Programm-Voraussetzungen, Datenverarbeitung und Handelsregister-Status."
+        "title": "Häufige Fragen: Tickets und Programme",
+        "description": "Antworten zu Tickets, Erstattungen, der Aufnahme in unsere Programme und dem Umgang mit Ihren Daten."
       },
       "contact": {
-        "title": "Kontakt DBC Germany — Düsseldorfer Büro, Presse, Support",
-        "description": "DBC Germany kontaktieren: Allgemein, Inkubationsbewerbung, Presse und Partnerschaften. Büro Düsseldorf, Telefon, E-Mail, Presse-Desk."
+        "title": "Kontakt: Büro Düsseldorf",
+        "description": "So erreichen Sie DBC Germany in Düsseldorf: Fragen zu Programmen, Bewerbungen, Presse und Partnerschaften."
       },
       "partners": {
-        "title": "Partner werden — Richesses d'Afrique 2026 sponsern",
-        "description": "Sponsoring- und Partnerpakete für Richesses d'Afrique Germany 2026 in Essen. 950+ Gründer, Investoren und Führungskräfte erreichen."
+        "title": "Partner werden: Veranstaltungen sponsern",
+        "description": "Sponsoring- und Partnerpakete für Veranstaltungen von DBC Germany mit Gründern, Investoren und Führungskräften, die mit Afrika arbeiten."
       },
       "press": {
-        "title": "Presse & Medien — DBC Germany",
-        "description": "Presseressourcen von DBC Germany: Eckdaten, Logo und Visuals, Executive-Bios und Pressekontakt. Antwort werktags innerhalb von 24 Stunden."
+        "title": "Presse: Eckdaten, Logo und Kontakt",
+        "description": "Für die Presse: Eckdaten zu DBC Germany, das Logo zum Herunterladen und der direkte Pressekontakt."
       },
       "newsletter": {
-        "title": "DBC-Germany-Newsletter — wöchentlicher Brief",
-        "description": "Den DBC-Germany-Newsletter abonnieren. Ein kuratierter Brief pro Woche zu Richesses d'Afrique, Programmen und der afrikanisch verwurzelten Business-Community."
+        "title": "Newsletter abonnieren",
+        "description": "Der Newsletter von DBC Germany informiert Sie über Veranstaltungen, Programme und Neuigkeiten. Jederzeit abbestellbar."
       },
       "newsletterConfirm": {
-        "title": "Anmeldung bestätigt — DBC Germany",
-        "description": "Ihre Anmeldung zum DBC-Germany-Newsletter ist bestätigt."
+        "title": "Anmeldung bestätigt",
+        "description": "Ihre Anmeldung zum Newsletter von DBC Germany ist bestätigt."
       },
       "newsletterUnsubscribe": {
-        "title": "Abgemeldet — DBC Germany",
-        "description": "Sie wurden vom DBC-Germany-Newsletter abgemeldet."
+        "title": "Abgemeldet",
+        "description": "Sie sind vom Newsletter von DBC Germany abgemeldet."
       }
     },
     "news": {
@@ -2757,9 +2763,9 @@
       "linkCopied": "Link kopiert"
     },
     "intros": {
-      "news": "Das Journal von DBC Germany berichtet über die afrikanisch verwurzelte Business-Community in Europa — Gründer-Stories, Policy-Briefings, Kapital-Updates und Longreads zu den Unternehmen, die die Diaspora-Wirtschaft prägen. Notizen aus Düsseldorf, Berlin, Paris und Lubumbashi sowie Berichte zu Richesses d'Afrique Germany 2026 und unseren Programmen. Wir publizieren in drei Sprachen; deutsche und französische Fassungen folgen der englischen in der Regel innerhalb weniger Tage. Newsletter unter /newsletter abonnieren, um einen kuratierten Brief pro Woche zu erhalten — das Archiv liegt unten.",
-      "team": "Lernen Sie die Operatoren hinter DBC Germany kennen. Das Düsseldorfer Büro leitet Inkubation, Investment-Prep, Kurse, Mentoring und die jährliche Richesses-d'Afrique-Konferenz. Die Personen unten sind die, mit denen Sie tatsächlich arbeiten, wenn Sie sich für ein Programm bewerben, eine Partnerschaft pitchen oder zu einem Event kommen. Jedes Profil verlinkt auf den professionellen Hintergrund und die Programme der Person. Falls die benötigte Rolle nicht dabei ist: Kontaktieren Sie uns — wir stellen häufiger operativ starke Generalisten ein, als die Titel vermuten lassen.",
-      "contact": "DBC Germany erreichen Sie über den Kanal, der zu Ihrem Anliegen passt. Presse- und Medienanfragen gehen an die Presse-Adresse; wir antworten werktags innerhalb von 24 Stunden. Bewerbungen für die Inkubation und unsere Programme liegen unter /services/incubation/apply und landen direkt in der Sichtungsliste. Partnerschaften und Sponsoring — auch die Pakete für Richesses d'Afrique Germany 2026 — gehen über das Formular unten oder an jay@dbc-germany.com. Für alles andere (allgemeine Fragen, Speaker-Vorschläge, nicht zeitkritische Medienanfragen) erreicht das Formular unten die richtige Person noch am selben Tag."
+      "news": "Das Journal von DBC Germany berichtet über die afrikanisch verwurzelte Business-Community in Europa — Gründer-Stories, Policy-Briefings, Kapital-Updates und Longreads zu den Unternehmen, die die Diaspora-Wirtschaft prägen. Notizen aus Düsseldorf, Berlin, Paris und Lubumbashi sowie Berichte zu unseren Veranstaltungen und Programmen. Wir publizieren in drei Sprachen; deutsche und französische Fassungen folgen der englischen in der Regel innerhalb weniger Tage. Newsletter unter /newsletter abonnieren, um einen kuratierten Brief pro Woche zu erhalten — das Archiv liegt unten.",
+      "team": "Unser Büro in Düsseldorf leitet Inkubation, Investorenvorbereitung, Kurse, Mentoring und Veranstaltungen. Mit diesen Personen arbeiten Sie, wenn Sie sich für ein Programm bewerben, eine Partnerschaft vorschlagen oder zu einer Veranstaltung kommen.",
+      "contact": "DBC Germany erreichen Sie über den Kanal, der zu Ihrem Anliegen passt. Presse- und Medienanfragen gehen an die Presse-Adresse; wir antworten werktags innerhalb von 24 Stunden. Bewerbungen für die Inkubation und unsere Programme liegen unter /services/incubation/apply und landen direkt in der Sichtungsliste. Partnerschaften und Sponsoring gehen über das Formular unten oder an jay@dbc-germany.com. Für alles andere (allgemeine Fragen, Speaker-Vorschläge, nicht zeitkritische Medienanfragen) erreicht das Formular unten die richtige Person noch am selben Tag."
     },
     "notFound": {
       "eyebrow": "Spur verloren",
@@ -2803,11 +2809,11 @@
       "page": {
         "eyebrow": "Bleiben Sie verbunden",
         "title": "DBC-Germany-Newsletter",
-        "body": "Kuratierte Updates zu Richesses d'Afrique Germany, Incubation-Calls und Briefings zur Diaspora-Wirtschaft für Führungskräfte in Europa und Afrika. Höchstens eine E-Mail pro Woche, jederzeit mit einem Klick abmeldbar."
+        "body": "Kuratierte Updates zu unseren Veranstaltungen, Incubation-Calls und Briefings zur Diaspora-Wirtschaft für Führungskräfte in Europa und Afrika. Höchstens eine E-Mail pro Woche, jederzeit mit einem Klick abmeldbar."
       },
       "confirm": {
         "successTitle": "Anmeldung bestätigt — willkommen!",
-        "successBody": "Vielen Dank für die Bestätigung. Wir schicken Ihnen Updates zu Richesses d'Afrique Germany und unserer Arbeit.",
+        "successBody": "Vielen Dank für die Bestätigung. Wir schicken Ihnen Updates zu unseren Veranstaltungen und unserer Arbeit.",
         "errorTitle": "Link ist ungültig",
         "errorBody": "Dieser Bestätigungslink ist abgelaufen oder wurde bereits verwendet. Sie können einen neuen anfordern.",
         "home": "Zur Startseite",
@@ -2865,6 +2871,15 @@
         "countdownEyebrow": "Türen öffnen in",
         "startingPriceLabel": "Ab {price}"
       }
+    },
+    "cookies": {
+      "title": "Cookies auf dieser Website",
+      "description": "Notwendige Cookies halten die Website am Laufen. Cookies für die Statistik setzen wir nur, wenn Sie zustimmen.",
+      "accept": "Alle erlauben",
+      "reject": "Nur notwendige"
+    },
+    "maintenance": {
+      "title": "Wartungsarbeiten"
     }
   },
   "funnelWizard": {
@@ -2885,7 +2900,7 @@
     "landing": {
       "eyebrow": "Bewerben · DBC Germany",
       "title": "Bau dein Unternehmen mit DBC.",
-      "subtitle": "Inkubation, Kapital, Mentoring, Masterclasses, Events und E-Learning für afrikanisch geprägte Gründer in Europa. Eine Bewerbung — das gesamte Angebot.",
+      "subtitle": "Inkubation, Investorenvorbereitung, Mentoring, Masterclasses, Events und E-Learning für afrikanisch geprägte Gründer in Europa. Eine Bewerbung für das gesamte Angebot.",
       "primaryCta": "Bewerbung starten",
       "scrollAnchor": "apply",
       "pillars": {
@@ -2894,15 +2909,15 @@
         "items": {
           "incubation": {
             "title": "Inkubation",
-            "desc": "90-Tage-Programme, die Ideen in investitionsreife Unternehmen verwandeln."
+            "desc": "In sechs Monaten von der frühen Idee zum arbeitenden Unternehmen."
           },
           "courses": {
             "title": "Kurse",
-            "desc": "Kohorten- und On-Demand-Programme mit erfahrenen Operatoren."
+            "desc": "Gruppenkurse und Kurse auf Abruf mit erfahrenen Fachleuten."
           },
           "investments": {
-            "title": "Investments",
-            "desc": "Pre-Seed bis Series A für afrikanisch geprägte Ventures."
+            "title": "Investorenvorbereitung",
+            "desc": "Wir bereiten dich auf Investoren vor und stellen dich vor."
           },
           "mentorship": {
             "title": "Mentoring",
@@ -3014,7 +3029,7 @@
     },
     "page4": {
       "title": "In welchen Branchen bist du tätig?",
-      "subtitle": "Wähle eine oder mehrere. Wir leiten deine Bewerbung an die richtigen Operatoren weiter.",
+      "subtitle": "Wähle eine oder mehrere. Wir leiten deine Bewerbung an die richtigen Ansprechpartner weiter.",
       "sectors": {
         "label": "Branchen",
         "tech_digital": "Tech / digital",
@@ -3044,19 +3059,19 @@
         "label": "Leistungen, die dich interessieren",
         "incubation": {
           "title": "Inkubationsprogramm",
-          "desc": "90-Tage-Sprint: von der Idee zum investitionsreifen Unternehmen."
+          "desc": "Sechsmonatiges Programm: von der Idee zum Unternehmen."
         },
         "courses": {
           "title": "Kurse",
           "desc": "Kohorten-Programme und On-Demand-Masterclasses."
         },
         "investments": {
-          "title": "Investment",
-          "desc": "Kapital vom DBC-Fonds und Co-Investoren."
+          "title": "Investorenvorbereitung",
+          "desc": "Wir bereiten dich auf Investoren vor und stellen dich vor."
         },
         "mentorship": {
           "title": "Mentoring",
-          "desc": "1-zu-1-Match mit erfahrenen Operatoren."
+          "desc": "Einzelgespräche mit erfahrenen Mentoren."
         },
         "events": {
           "title": "Business Events",
@@ -3122,7 +3137,8 @@
       "ctaHomeHref": "/",
       "ctaFollow": "Folge uns",
       "ctaFollowHref": "https://www.linkedin.com/company/dbcgermany"
-    }
+    },
+    "countryPlaceholder": "Land wählen"
   },
   "ui": {
     "address": {

@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { LOCALES, type Locale } from "@dbc/types";
@@ -13,8 +14,6 @@ import { getCompanyInfo } from "@/lib/company-info";
  * Keep the shape stable; if a new page needs one-off overrides, add an
  * optional prop here rather than bypassing the helper in the page.
  */
-
-const BASE_URL = "https://dbc-germany.com";
 
 const OG_LOCALE: Record<Locale, string> = {
   en: "en_US",
@@ -32,7 +31,7 @@ export interface BuildPageMetadataInput {
   pathSuffix: string;
   /**
    * Literal localized title (already translated). Kept under 60 chars for
-   * best Google SERP display. The helper appends " — DBC Germany" unless
+   * best Google SERP display. The helper appends " | DBC Germany" unless
    * the caller already includes the brand.
    */
   title: string;
@@ -40,7 +39,7 @@ export interface BuildPageMetadataInput {
    * Literal localized description, 140–160 chars. Must start with the
    * hook, not throat-clearing like "Welcome to…".
    */
-  description: string;
+  description?: string;
   /** Optional per-page OG image URL (absolute). Falls back to company default. */
   ogImageUrl?: string | null;
   /** OG type; default "website". Set "article" on news detail etc. */
@@ -70,7 +69,7 @@ export async function buildPageMetadata(
   const brandName = company?.brand_name ?? "DBC Germany";
 
   const canonical =
-    canonicalOverride ?? `${BASE_URL}/${l}${pathSuffix}`;
+    canonicalOverride ?? `${SITE_URL}/${l}${pathSuffix}`;
 
   const languages: Record<string, string> =
     languagesOverride != null
@@ -78,18 +77,18 @@ export async function buildPageMetadata(
           Object.entries(languagesOverride).filter(([, v]) => typeof v === "string")
         ) as Record<string, string>
       : {
-          en: `${BASE_URL}/en${pathSuffix}`,
-          de: `${BASE_URL}/de${pathSuffix}`,
-          fr: `${BASE_URL}/fr${pathSuffix}`,
-          "x-default": `${BASE_URL}/en${pathSuffix}`,
+          en: `${SITE_URL}/en${pathSuffix}`,
+          de: `${SITE_URL}/de${pathSuffix}`,
+          fr: `${SITE_URL}/fr${pathSuffix}`,
+          "x-default": `${SITE_URL}/en${pathSuffix}`,
         };
 
   const ogImage =
-    ogImageUrl ?? company?.og_default_image_url ?? null;
+    ogImageUrl ?? company?.og_default_image_url ?? `${SITE_URL}/opengraph-image.png`;
 
   const brandedTitle = title.includes(brandName)
     ? title
-    : `${title} — ${brandName}`;
+    : `${title} | ${brandName}`;
 
   return {
     title: brandedTitle,
@@ -106,13 +105,13 @@ export async function buildPageMetadata(
       type: ogType,
       locale: OG_LOCALE[l],
       alternateLocale: LOCALES.filter((x) => x !== l).map((x) => OG_LOCALE[x]),
-      images: ogImage ? [{ url: ogImage }] : undefined,
+      images: [{ url: ogImage }],
     },
     twitter: {
       card: "summary_large_image",
       title: brandedTitle,
       description,
-      images: ogImage ? [ogImage] : undefined,
+      images: [ogImage],
     },
   };
 }

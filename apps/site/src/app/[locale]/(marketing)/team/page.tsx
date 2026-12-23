@@ -1,7 +1,8 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Card, Container, Eyebrow, Heading, Reveal, Section } from "@dbc/ui";
-import { createServerClient } from "@dbc/supabase/server";
+import { createReadClient } from "@dbc/supabase/server";
 import { seoFromI18n } from "@/lib/seo";
 import { JsonLd, itemListJsonLd } from "@/lib/json-ld";
 import { TeamMemberCard } from "@/components/team/team-member-card";
@@ -35,7 +36,7 @@ type PublicMember = {
 };
 
 async function getPublicTeam(): Promise<PublicMember[]> {
-  const supabase = await createServerClient();
+  const supabase = createReadClient();
   const { data } = await supabase
     .from("team_members")
     .select(
@@ -73,9 +74,9 @@ export default async function TeamPage({
       fr: "L'équipe DBC Germany.",
     }[l],
     intro: {
-      en: "Senior operators in Düsseldorf. We run incubation, investments, courses, mentorship and the Richesses d'Afrique Germany conference for founders building between Europe and Africa.",
-      de: "Senior-Operatoren in Düsseldorf. Wir betreiben Inkubation, Investitionen, Kurse, Mentoring und die Richesses d'Afrique Germany Konferenz für Gründer, die zwischen Europa und Afrika bauen.",
-      fr: "Opérateurs senior à Düsseldorf. Nous opérons l'incubation, les investissements, les formations, le mentorat et la conférence Richesses d'Afrique Germany pour les fondateurs qui construisent entre l'Europe et l'Afrique.",
+      en: "Senior operators in Düsseldorf. We run incubation, investor preparation, courses, mentorship and events for founders building between Europe and Africa.",
+      de: "Senior-Operatoren in Düsseldorf. Wir bieten Inkubation, Investorenvorbereitung, Kurse, Mentoring und Veranstaltungen für Gründer, die zwischen Europa und Afrika bauen.",
+      fr: "Opérateurs senior à Düsseldorf. Nous proposons l'incubation, la préparation aux investisseurs, les formations, le mentorat et des événements pour les fondateurs qui construisent entre l'Europe et l'Afrique.",
     }[l],
     empty: {
       en: "Team profiles are being prepared.",
@@ -100,7 +101,7 @@ export default async function TeamPage({
       ? itemListJsonLd(
           members.map((m) => ({
             name: m.name,
-            url: `https://dbc-germany.com/${locale}/team/${m.slug}`,
+            url: `${SITE_URL}/${locale}/team/${m.slug}`,
           }))
         )
       : null;

@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Reveal } from "@dbc/ui";
@@ -58,7 +59,7 @@ export default async function NewsIndexPage({
       ? itemListJsonLd(
           cards.map((c) => ({
             name: c.title,
-            url: `https://dbc-germany.com/${locale}/news/${c.slug}`,
+            url: `${SITE_URL}/${locale}/news/${c.slug}`,
           }))
         )
       : null;

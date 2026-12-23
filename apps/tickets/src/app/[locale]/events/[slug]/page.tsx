@@ -335,7 +335,7 @@ export default async function EventDetailPage({
           title={loc("title")}
           videoUrl={event.hero_video_url as string | null}
           imageUrl={event.cover_image_url as string | null}
-          fallbackImageUrl="https://diambilaybusinesscenter.org/images/2025_03_29_13_47_IMG_3075-copy.jpg"
+          fallbackImageUrl="/brand/event-fallback.jpg"
           overlayImageUrl={event.hero_overlay_image_url as string | null}
           overlayText={
             (event[`hero_overlay_text_${locale}` as keyof typeof event] as string | null) ??

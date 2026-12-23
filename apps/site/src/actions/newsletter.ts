@@ -1,10 +1,9 @@
 "use server";
 
+import { SITE_URL } from "@/lib/site-url";
 import { createServerClient, notifyAdmins } from "@dbc/supabase/server";
 import { sendNewsletterConfirm, resolveLocale } from "@dbc/email";
 import { headers } from "next/headers";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://dbc-germany.com";
 const MARKETING_CONSENT_TOKEN_TTL_HOURS = 48;
 const NEWSLETTER_RATE_WINDOW_SECONDS = 60;
 const NEWSLETTER_RATE_MAX_PER_WINDOW = 3;

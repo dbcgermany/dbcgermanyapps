@@ -42,6 +42,7 @@ export {
   CookieSettingsButton,
   COOKIE_CONSENT_CHANGED_EVENT,
 } from "./cookie-consent";
+export { useHydrated } from "./use-hydrated";
 export { ConfirmDialog } from "./confirm-dialog";
 export type { ConfirmDialogProps } from "./confirm-dialog";
 export { CountrySelect } from "./country-select";

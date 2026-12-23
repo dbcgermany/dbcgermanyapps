@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { PublicCompanyInfo } from "@/lib/company-info";
 
 type JsonLdProps = { data: Record<string, unknown> };
@@ -46,10 +47,10 @@ export function organizationJsonLd(company: PublicCompanyInfo | null) {
   return {
     "@context": "https://schema.org",
     "@type": type,
-    "@id": "https://dbc-germany.com/#organization",
+    "@id": `${SITE_URL}/#organization`,
     name: company.brand_name ?? company.legal_name,
     legalName: [company.legal_name, company.legal_form].filter(Boolean).join(" "),
-    url: "https://dbc-germany.com",
+    url: SITE_URL,
     logo: company.logo_light_url ?? undefined,
     image: company.og_default_image_url ?? company.logo_light_url ?? undefined,
     description:
@@ -80,30 +81,15 @@ export function organizationJsonLd(company: PublicCompanyInfo | null) {
   };
 }
 
-/**
- * WebSite schema with a SearchAction so Google is eligible to show a
- * sitelinks search box under "DBC Germany" queries. The target URL
- * points at /news which has the most frequently updated content;
- * `{search_term_string}` is substituted by Google at runtime.
- */
 export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://dbc-germany.com/#website",
-    url: "https://dbc-germany.com",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
     name: "DBC Germany",
     inLanguage: ["en", "de", "fr"],
-    publisher: { "@id": "https://dbc-germany.com/#organization" },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate:
-          "https://dbc-germany.com/en/news?q={search_term_string}",
-      },
-      "query-input": "required name=search_term_string",
-    },
+    publisher: { "@id": `${SITE_URL}/#organization` },
   };
 }
 
@@ -130,8 +116,8 @@ export function personJsonLd(person: {
     description,
     image: person.imageUrl ?? undefined,
     email: person.email ?? undefined,
-    url: `https://dbc-germany.com/${person.locale}/team/${person.slug}`,
-    worksFor: { "@id": "https://dbc-germany.com/#organization" },
+    url: `${SITE_URL}/${person.locale}/team/${person.slug}`,
+    worksFor: { "@id": `${SITE_URL}/#organization` },
     sameAs,
   };
 }
@@ -166,7 +152,7 @@ export function jobPostingJsonLd(job: {
     hiringOrganization: {
       "@type": "Organization",
       name: job.publisher,
-      sameAs: "https://dbc-germany.com",
+      sameAs: SITE_URL,
       logo: job.publisher_logo ?? undefined,
     },
     jobLocation: {
@@ -178,7 +164,7 @@ export function jobPostingJsonLd(job: {
       },
     },
     directApply: true,
-    url: `https://dbc-germany.com/en/careers/${job.id}`,
+    url: `${SITE_URL}/en/careers/${job.id}`,
   };
 }
 
@@ -195,7 +181,7 @@ export function serviceJsonLd(service: {
     description: service.description,
     url: service.url,
     image: service.image ?? undefined,
-    provider: { "@id": "https://dbc-germany.com/#organization" },
+    provider: { "@id": `${SITE_URL}/#organization` },
     areaServed: [
       { "@type": "Country", name: "Germany" },
       { "@type": "Country", name: "France" },
@@ -229,58 +215,6 @@ export function breadcrumbJsonLd(
       name: item.name,
       item: item.url,
     })),
-  };
-}
-
-export function eventJsonLd(event: {
-  title: string;
-  description: string;
-  slug: string;
-  starts_at: string;
-  ends_at: string;
-  venue_name: string | null;
-  city: string | null;
-  country: string | null;
-  cover_image_url: string | null;
-  min_price?: number | null;
-  currency?: string;
-  organizer: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: event.title,
-    description: event.description,
-    startDate: event.starts_at,
-    endDate: event.ends_at,
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    eventStatus: "https://schema.org/EventScheduled",
-    image: event.cover_image_url ?? undefined,
-    location: event.venue_name
-      ? {
-          "@type": "Place",
-          name: event.venue_name,
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: event.city ?? undefined,
-            addressCountry: event.country ?? "DE",
-          },
-        }
-      : undefined,
-    organizer: {
-      "@type": "Organization",
-      name: event.organizer,
-      url: "https://dbc-germany.com",
-    },
-    offers: event.min_price != null
-      ? {
-          "@type": "Offer",
-          url: `https://tickets.dbc-germany.com/en/events/${event.slug}`,
-          price: event.min_price,
-          priceCurrency: event.currency ?? "EUR",
-          availability: "https://schema.org/InStock",
-        }
-      : undefined,
   };
 }
 
@@ -333,7 +267,7 @@ export function articleJsonLd(article: {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://dbc-germany.com/en/news/${article.slug}`,
+      "@id": `${SITE_URL}/en/news/${article.slug}`,
     },
   };
 }

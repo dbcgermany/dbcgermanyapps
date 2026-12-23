@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "DBC Germany",
     short_name: "DBC Germany",
     description:
-      "DBC Germany — business incubator and accelerator for the African diaspora. Richesses d'Afrique conferences, masterclasses and members-only sessions.",
+      "DBC Germany is a business incubator and accelerator for the African diaspora, with courses, masterclasses and events.",
     start_url: "/",
     display: "standalone",
     background_color: BRAND_HEX.paper,

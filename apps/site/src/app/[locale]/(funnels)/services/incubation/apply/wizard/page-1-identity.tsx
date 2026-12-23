@@ -73,6 +73,7 @@ export function Page1Identity({
           </label>
           <CountrySelect
             locale={locale}
+            placeholder={t("countryPlaceholder")}
             value={answers.country}
             onChange={(e) => update({ country: e.target.value })}
           />
