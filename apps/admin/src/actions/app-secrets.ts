@@ -97,20 +97,3 @@ export async function upsertAppSecret(
   revalidatePath("/[locale]/settings", "layout");
   return { success: true };
 }
-
-/**
- * Read a secret value server-side. Used by @dbc/ai and other packages that
- * need to fetch API keys at runtime. NOT a user-facing action — no
- * requireRole guard here so it can be called from cron handlers that pass
- * CRON_SECRET instead of a user session. Lock this down if you expose the
- * module more widely.
- */
-export async function getAppSecretValue(key: string): Promise<string | null> {
-  const supabase = await createServerClient();
-  const { data } = await supabase
-    .from("app_secrets")
-    .select("value")
-    .eq("key", key)
-    .maybeSingle();
-  return data?.value ?? null;
-}

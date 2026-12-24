@@ -29,9 +29,9 @@ export type DashboardAd = {
 const COLUMNS =
   "id, title_en, title_de, title_fr, subtitle_en, subtitle_de, subtitle_fr, cta_label_en, cta_label_de, cta_label_fr, cta_url, image_url, accent_color, is_active, sort_order, starts_at, ends_at, created_by, created_at, updated_at" as const;
 
-/** Admin+ — list every ad including drafts / expired, for the admin UI. */
+/** Super admin — list every ad including drafts / expired, for the admin UI. */
 export async function listDashboardAds(): Promise<DashboardAd[]> {
-  await requireRole("admin");
+  await requireRole("super_admin");
   const supabase = await createServerClient();
   const { data, error } = await supabase
     .from("dashboard_ads")
@@ -43,16 +43,19 @@ export async function listDashboardAds(): Promise<DashboardAd[]> {
 }
 
 /**
- * Any authenticated staff — fetch the live rotator feed. RLS already filters
- * to active + in-window rows; this action merely exposes a typed reader.
+ * Any authenticated staff — fetch the live rotator feed: active ads within
+ * their start and end time.
  */
 export async function getActiveDashboardAds(): Promise<DashboardAd[]> {
   await requireRole("scanner");
+  const now = new Date().toISOString();
   const supabase = await createServerClient();
   const { data, error } = await supabase
     .from("dashboard_ads")
     .select(COLUMNS)
     .eq("is_active", true)
+    .or(`starts_at.is.null,starts_at.lte.${now}`)
+    .or(`ends_at.is.null,ends_at.gt.${now}`)
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
   if (error) return [];
@@ -97,7 +100,7 @@ function parseRecord(formData: FormData) {
 }
 
 export async function createDashboardAd(formData: FormData) {
-  const user = await requireRole("admin");
+  const user = await requireRole("super_admin");
   const record = parseRecord(formData);
 
   if (!record.title_en) return { error: "Title (EN) is required." };
@@ -126,7 +129,7 @@ export async function createDashboardAd(formData: FormData) {
 }
 
 export async function updateDashboardAd(id: string, formData: FormData) {
-  const user = await requireRole("admin");
+  const user = await requireRole("super_admin");
   const record = parseRecord(formData);
 
   if (!record.title_en) return { error: "Title (EN) is required." };
@@ -154,7 +157,7 @@ export async function updateDashboardAd(id: string, formData: FormData) {
 }
 
 export async function toggleDashboardAdActive(id: string) {
-  const user = await requireRole("admin");
+  const user = await requireRole("super_admin");
   const supabase = await createServerClient();
   const { data: current } = await supabase
     .from("dashboard_ads")
@@ -184,7 +187,7 @@ export async function toggleDashboardAdActive(id: string) {
 }
 
 export async function deleteDashboardAd(id: string) {
-  const user = await requireRole("admin");
+  const user = await requireRole("super_admin");
   const supabase = await createServerClient();
   const { data: existing } = await supabase
     .from("dashboard_ads")

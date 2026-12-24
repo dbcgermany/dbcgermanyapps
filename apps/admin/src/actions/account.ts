@@ -1,6 +1,10 @@
 "use server";
 
-import { createServerClient, requireRole } from "@dbc/supabase/server";
+import {
+  createPersonClient,
+  createServerClient,
+  requireRole,
+} from "@dbc/supabase/server";
 import { createClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 
@@ -304,15 +308,16 @@ export interface SessionRow {
 
 export async function listMySessions(): Promise<SessionRow[]> {
   await requireRole("team_member");
-  const supabase = await createServerClient();
-  const { data } = await supabase.rpc("list_my_sessions");
+  const person = await createPersonClient();
+  const { data } = await person.rpc("list_my_sessions");
   return (data as SessionRow[] | null) ?? [];
 }
 
 export async function revokeMySession(sessionId: string) {
   const user = await requireRole("team_member");
   const supabase = await createServerClient();
-  const { data, error } = await supabase.rpc("revoke_my_session", {
+  const person = await createPersonClient();
+  const { data, error } = await person.rpc("revoke_my_session", {
     p_session_id: sessionId,
   });
   if (error) return { error: error.message };

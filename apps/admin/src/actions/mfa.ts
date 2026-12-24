@@ -1,6 +1,10 @@
 "use server";
 
-import { createServerClient, requireRole } from "@dbc/supabase/server";
+import {
+  createPersonClient,
+  createServerClient,
+  requireRole,
+} from "@dbc/supabase/server";
 
 /**
  * Generate 10 new single-use backup codes for the current user. Replaces
@@ -28,7 +32,8 @@ export async function generateBackupCodes() {
 
   // Hash each code via pgcrypto. One insert per code via a single RPC call —
   // but since we don't have a bulk RPC, do it in a single INSERT ... SELECT.
-  const { error } = await supabase.rpc("mfa_seed_backup_codes", {
+  const person = await createPersonClient();
+  const { error } = await person.rpc("mfa_seed_backup_codes", {
     p_codes: codes,
   });
 
@@ -39,7 +44,7 @@ export async function generateBackupCodes() {
     // Graceful fallback using a raw SQL via postgrest: insert each row and
     // compute the hash inline with a generated `code_hash` from crypt().
     for (const code of codes) {
-      const { error: insertError } = await supabase.rpc(
+      const { error: insertError } = await person.rpc(
         "mfa_insert_backup_code",
         { p_code: code }
       );
@@ -73,15 +78,15 @@ function randomBlock(): string {
 
 export async function countRemainingBackupCodes(): Promise<number> {
   await requireRole("team_member");
-  const supabase = await createServerClient();
-  const { data } = await supabase.rpc("mfa_unused_backup_codes");
+  const person = await createPersonClient();
+  const { data } = await person.rpc("mfa_unused_backup_codes");
   return (data as number) ?? 0;
 }
 
 export async function redeemBackupCode(code: string) {
   await requireRole("team_member");
-  const supabase = await createServerClient();
-  const { data, error } = await supabase.rpc("mfa_redeem_backup_code", {
+  const person = await createPersonClient();
+  const { data, error } = await person.rpc("mfa_redeem_backup_code", {
     p_code: code,
   });
   if (error) return { error: error.message };

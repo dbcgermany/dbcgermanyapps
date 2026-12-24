@@ -124,7 +124,7 @@ export const PERMISSIONS: Record<
   legalPages:            { read: "admin",       create: "admin",      update: "admin",     delete: "super_admin" },
   settings:              { read: "admin",       create: "admin",      update: "admin",     delete: "super_admin" },
   "settings.appSecrets": { read: "super_admin", create: "super_admin", update: "super_admin", delete: "super_admin" },
-  ads:                   { read: "admin",       create: "admin",      update: "admin",     delete: "admin"      },
+  ads:                   { read: "super_admin", create: "super_admin", update: "super_admin", delete: "super_admin" },
   auditLog:              { read: "super_admin", create: null,         update: null,        delete: null         },
   devInfo:               { read: "super_admin", create: null,         update: null,        delete: null         },
   emailPreviews:         { read: "super_admin", create: "super_admin", update: null,        delete: null         },

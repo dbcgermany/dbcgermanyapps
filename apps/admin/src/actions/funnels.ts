@@ -1,6 +1,10 @@
 "use server";
 
-import { createServerClient, requireRole } from "@dbc/supabase/server";
+import {
+  createPersonClient,
+  createServerClient,
+  requireRole,
+} from "@dbc/supabase/server";
 import { createClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -364,12 +368,13 @@ export async function getFunnelKpis(
   windowDays: 7 | 30 | null
 ): Promise<FunnelKpis> {
   await requireRole("manager");
-  const supabase = await createServerClient();
+  // The function checks the role of whoever calls it.
+  const person = await createPersonClient();
   const sinceIso =
     windowDays === null
       ? new Date(0).toISOString()
       : new Date(Date.now() - windowDays * 24 * 60 * 60 * 1000).toISOString();
-  const { data, error } = await supabase.rpc("get_funnel_kpis", {
+  const { data, error } = await person.rpc("get_funnel_kpis", {
     p_funnel_id: id,
     p_since: sinceIso,
   });

@@ -1,4 +1,4 @@
-import { createServerClient } from "@dbc/supabase/server";
+import { createServerClient, requirePermission } from "@dbc/supabase/server";
 import {
   getCompanyInfo,
   type LegalDocumentType,
@@ -68,6 +68,7 @@ export default async function LegalPagesPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  await requirePermission("legalPages", "read");
   const { locale: routeLocale } = await params;
   const uiLocale = (
     routeLocale === "de" || routeLocale === "fr" ? routeLocale : "en"
